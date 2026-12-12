@@ -2,7 +2,21 @@
 import { useEffect, useState } from "react";
 
 /** Counts down to `endsAt` (server time), or shows the paused time left. */
-export function Countdown({ endsAt, pausedMs, skew }: { endsAt: number | null; pausedMs: number | null; skew: number }) {
+export function Countdown({
+  endsAt,
+  pausedMs,
+  skew,
+  sizeClass = "text-[7em]",
+  warnClass = "text-mustard",
+}: {
+  endsAt: number | null;
+  pausedMs: number | null;
+  /** serverNow minus the device clock when the state was fetched. */
+  skew: number;
+  sizeClass?: string;
+  /** Colour for the last ten seconds and "Time!". */
+  warnClass?: string;
+}) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 250);
@@ -14,10 +28,10 @@ export function Countdown({ endsAt, pausedMs, skew }: { endsAt: number | null; p
   const over = pausedMs == null && left <= 0;
   return (
     <div role="timer" aria-label={over ? "Time is up" : `${text} left`} className="flex flex-col items-start">
-      <span className={`display text-[7em] leading-none tabular-nums ${over ? "text-mustard" : s <= 10 ? "text-mustard" : ""}`}>
+      <span className={`display ${sizeClass} leading-none tabular-nums ${over || s <= 10 ? warnClass : ""}`}>
         {over ? "Time!" : text}
       </span>
-      {pausedMs != null && <span className="label text-[1.2em]">Paused</span>}
+      {pausedMs != null && <span className="label text-base">Paused</span>}
     </div>
   );
 }

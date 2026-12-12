@@ -39,6 +39,11 @@ export default function GamesPage() {
                     <p className="label mt-1 text-xs">
                       {game.isFinale ? "Finale · " : ""}x{game.multiplier} · {SCORING[game.scoringType].label}
                     </p>
+                    {game.status !== "upcoming" && (
+                      <p className={`label mt-1 inline-block rounded-full px-3 py-1 text-sm ${game.status === "live" ? "bg-pine text-cream" : "border-2 border-navy"}`}>
+                        {game.status === "live" ? "Live now" : "Played"}
+                      </p>
+                    )}
                     <p className="mt-1 text-base">{done ? "All results entered" : `${entered} of ${teams.length} teams entered`}</p>
                   </div>
                   <div className="flex flex-col">

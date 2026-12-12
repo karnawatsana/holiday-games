@@ -9,6 +9,8 @@ export type PlayerState = {
   team: { id: string; name: string; color: TeamColorKey; members: Member[] } | null;
   unassigned: boolean;
   teamHidden: boolean;
+  /** A banner from the host, while it is fresh. */
+  announcement: { id: string; message: string } | null;
 };
 
 export type HostTeam = { id: string; position: number; name: string; color: TeamColorKey; active: boolean };
@@ -63,6 +65,7 @@ export type BoardState = {
   teamsHidden: boolean;
   currentGame: { id: string; name: string; isFinale: boolean } | null;
   nextGame: string | null;
+  gamesLeft: number;
   timer: { endsAt: number | null; pausedMs: number | null } | null;
   announcement: { id: string; message: string } | null;
   standings: _Standings;
@@ -71,4 +74,24 @@ export type BoardState = {
     riddleCount: number;
     teams: { id: string; name: string; color: import("./config").TeamColorKey; solved: number; letters: number; finished: boolean; rank: number | null }[];
   } | null;
+};
+
+export type TimerState = { endsAt: number | null; pausedMs: number | null };
+export type PlayState = {
+  serverNow: number;
+  phase: "before" | "live" | "finished";
+  /** The live game, only while the host is showing it to players. */
+  game: { id: string; name: string; rules: string; prepare: string; isFinale: boolean } | null;
+  timer: TimerState | null;
+  /** Name of the next game, when the host has made it visible. */
+  nextGame: string | null;
+  gamesLeft: number;
+};
+export type HostPlayState = {
+  serverNow: number;
+  phase: "before" | "live" | "finished";
+  currentGameId: string | null;
+  timer: TimerState | null;
+  games: GameRow[];
+  announcements: { id: string; message: string; createdAt: string }[];
 };

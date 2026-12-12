@@ -11,7 +11,7 @@ export async function loadBoard(): Promise<BoardState> {
   const db = admin();
   const [{ data: ev }, { data: games }, { data: ann }, { data: players }, standings, teams] = await Promise.all([
     db.from("event").select("*").eq("id", 1).single(),
-    db.from("games").select("id,name,position,status,is_finale").order("position"),
+    db.from("games").select("id,name,position,status,is_finale,show_to_players").order("position"),
     db.from("announcements").select("id,message,created_at").order("created_at", { ascending: false }).limit(1),
     db.from("players").select("joined_at").eq("is_fake", false),
     loadStandings(),
@@ -19,13 +19,16 @@ export async function loadBoard(): Promise<BoardState> {
   ]);
 
   const now = Date.now();
-  const current = (games ?? []).find((g) => g.id === ev?.current_game_id) ?? null;
-  const next = (games ?? []).find((g) => g.status === "upcoming" && g.id !== current?.id) ?? null;
+  // A game the host has hidden stays hidden on the big screen too.
+  const live = (games ?? []).find((g) => g.id === ev?.current_game_id) ?? null;
+  const current = live?.show_to_players ? live : null;
+  const upcoming = (games ?? []).filter((g) => g.status === "upcoming" && g.id !== live?.id);
+  const next = upcoming.find((g) => g.show_to_players) ?? null;
   const latest = ann?.[0];
   const fresh = latest && now - new Date(latest.created_at).getTime() < BANNER_SECONDS * 1000;
 
   const timer =
-    ev?.timer_ends_at || ev?.timer_paused_ms != null
+    current && (ev?.timer_ends_at || ev?.timer_paused_ms != null)
       ? { endsAt: ev.timer_ends_at ? new Date(ev.timer_ends_at).getTime() : null, pausedMs: (ev.timer_paused_ms as number | null) ?? null }
       : null;
 
@@ -63,6 +66,7 @@ export async function loadBoard(): Promise<BoardState> {
     teamsHidden: !!ev?.hide_teams && !ev?.teams_revealed,
     currentGame: current ? { id: current.id, name: current.name, isFinale: !!current.is_finale } : null,
     nextGame: next?.name ?? null,
+    gamesLeft: upcoming.length,
     timer,
     announcement: fresh ? { id: latest.id, message: latest.message } : null,
     standings,

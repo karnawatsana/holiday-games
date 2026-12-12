@@ -3,13 +3,15 @@ import { admin } from "@/lib/supabase/admin";
 import type { PlayerRow } from "./auth";
 import type { PlayerState } from "@/lib/types";
 import type { TeamColorKey } from "@/lib/config";
+import { freshAnnouncement } from "./play";
 
 /** Everything one phone needs. Teams are withheld while the host hides them. */
 export async function playerState(p: PlayerRow): Promise<PlayerState> {
   const db = admin();
-  const { data: ev } = await db.from("event").select("*").eq("id", 1).single();
+  const [{ data: ev }, announcement] = await Promise.all([db.from("event").select("*").eq("id", 1).single(), freshAnnouncement()]);
   const hidden = !!ev?.hide_teams && !ev?.teams_revealed;
   const base = {
+    announcement,
     me: { id: p.id, name: p.name, photoUrl: p.photo_url, isCaptain: p.is_captain },
     event: {
       phase: ev?.phase ?? "before",

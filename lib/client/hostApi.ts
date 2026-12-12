@@ -23,3 +23,8 @@ export const gameAct = (body: Record<string, unknown>) =>
   hostFetch<HostGamesState>("/api/host/games", { method: "POST", body: JSON.stringify(body) });
 export const saveResults = (body: Record<string, unknown>) =>
   hostFetch<HostGamesState>("/api/host/results", { method: "POST", body: JSON.stringify(body) });
+
+import type { HostPlayState } from "@/lib/types";
+export const fetchHostPlay = () => hostFetch<HostPlayState>("/api/host/play");
+export const playAct = (body: Record<string, unknown>) =>
+  hostFetch<HostPlayState>("/api/host/play", { method: "POST", body: JSON.stringify(body) });

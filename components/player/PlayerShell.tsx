@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 import { EVENT } from "@/lib/config";
 import { Garland } from "@/components/svg/Garland";
 import { usePlayer } from "@/lib/client/usePlayer";
@@ -22,6 +22,8 @@ const TABS = [
 export function PlayerShell({ children }: { children: React.ReactNode }) {
   const player = usePlayer();
   const path = usePathname();
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const banner = player.data?.announcement;
   return (
     <PlayerCtx.Provider value={player}>
       <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
@@ -33,6 +35,14 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
           <p role="status" className="label mx-auto mb-2 rounded-full bg-cream px-4 py-1 text-sm text-cranberry">
             Reconnecting…
           </p>
+        )}
+        {banner && banner.id !== dismissed && (
+          <div role="alert" className="mx-4 mb-2 flex items-center gap-3 rounded-[20px] border-4 border-mustard bg-cream p-4 text-navy">
+            <p className="flex-1 text-xl font-semibold">{banner.message}</p>
+            <button className="btn label min-h-12 shrink-0 rounded-full bg-pine px-5 text-base text-cream" onClick={() => setDismissed(banner.id)}>
+              OK
+            </button>
+          </div>
         )}
         <main className="flex-1 px-5 pb-28 pt-2">{children}</main>
         {player.data && !player.data.me.photoUrl && <SelfieGate onDone={player.setData} />}

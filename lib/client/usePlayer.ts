@@ -6,7 +6,7 @@ import { useLive } from "./useLive";
 import type { PlayerState } from "@/lib/types";
 
 const fetchMe = () => api<PlayerState>("/api/me");
-const TABLES = ["players", "teams", "event"];
+const TABLES = ["players", "teams", "event", "announcements"];
 
 /** The signed-in player's live state. Sends strangers to the join page. */
 export function usePlayer() {

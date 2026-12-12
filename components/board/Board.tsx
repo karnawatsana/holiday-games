@@ -9,7 +9,7 @@ import { Podium } from "@/components/ui/Podium";
 import { Confetti } from "@/components/svg/Confetti";
 import { Garland } from "@/components/svg/Garland";
 import { Figures } from "@/components/svg/Figures";
-import { Countdown } from "./Countdown";
+import { Countdown } from "@/components/Countdown";
 import { FinaleProgress } from "./FinaleProgress";
 
 type Data = BoardState & { skew: number };
@@ -124,7 +124,7 @@ function Live({ data }: { data: Data }) {
           ) : (
             <>
               <p className="label text-[1.2em]">Next up</p>
-              <h1 className="display text-[3.6em] leading-[0.95]">{data.nextGame ?? "That is all, folks"}</h1>
+              <h1 className="display text-[3.6em] leading-[0.95]">{data.nextGame ?? (data.gamesLeft > 0 ? "Get ready for the next game" : "That is all, folks")}</h1>
             </>
           )}
           {data.finale && <FinaleProgress finale={data.finale} />}
