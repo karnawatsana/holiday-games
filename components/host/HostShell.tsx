@@ -36,6 +36,9 @@ export function HostShell({ children }: { children: React.ReactNode }) {
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
             <p className="label text-sm">Host console</p>
             {live.reconnecting && <span role="status" className="label rounded-full bg-cream px-3 py-1 text-xs text-cranberry">Reconnecting…</span>}
+            <a href="/board" target="_blank" rel="noreferrer" className="label inline-flex min-h-12 items-center px-2 text-sm underline underline-offset-4">
+              Open big screen
+            </a>
             <button
               className="label min-h-12 px-2 text-sm underline underline-offset-4"
               onClick={async () => {

@@ -53,3 +53,22 @@ export type GameRow = {
 };
 export type ResultEntryRow = { gameId: string; teamId: string; raw: Raw; overridePoints: number | null };
 export type HostGamesState = { games: GameRow[]; results: ResultEntryRow[]; canUndo: boolean };
+
+import type { Standings as _Standings } from "./standings";
+export type BoardState = {
+  serverNow: number; // ms since epoch on the server, so screens can fix clock drift
+  phase: "before" | "live" | "finished";
+  teamCount: number;
+  players: { joined: number; total: number };
+  teamsHidden: boolean;
+  currentGame: { id: string; name: string; isFinale: boolean } | null;
+  nextGame: string | null;
+  timer: { endsAt: number | null; pausedMs: number | null } | null;
+  announcement: { id: string; message: string } | null;
+  standings: _Standings;
+  finale: {
+    status: "idle" | "running" | "paused" | "done";
+    riddleCount: number;
+    teams: { id: string; name: string; color: import("./config").TeamColorKey; solved: number; letters: number; finished: boolean; rank: number | null }[];
+  } | null;
+};

@@ -120,3 +120,16 @@ button, a.btn, input, select, textarea { min-height: 48px; }
 }
 .reveal-pop { animation: reveal-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .reveal-pop { animation: none !important; } }
+
+/* Big screen: one size knob. Everything inside uses em, so it scales from a
+   laptop to a TV. Never smaller than 18px. */
+.board { font-size: max(18px, min(2.2vh, 1.4vw)); }
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(-1.5em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.banner-in { animation: banner-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .banner-in { animation: none !important; } }
+.podium-block { transition: height 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .podium-block { transition: none !important; } }
