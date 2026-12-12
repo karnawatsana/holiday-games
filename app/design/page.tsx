@@ -3,6 +3,7 @@ import { HeaderStrip } from "@/components/ui/HeaderStrip";
 import { Garland } from "@/components/svg/Garland";
 import { Star, StarField } from "@/components/svg/Stars";
 import { Mug } from "@/components/svg/Mug";
+import { Figures } from "@/components/svg/Figures";
 import { Confetti } from "@/components/svg/Confetti";
 import { Title } from "@/components/ui/Title";
 import { Card } from "@/components/ui/Card";
@@ -62,6 +63,8 @@ export default function DesignPage() {
             <ScoreRow key={r.name} rank={i + 1} name={r.name} color={r.color} points={r.points} max={21} />
           ))}
         </section>
+
+        <Figures className="w-full" />
 
         <div className="flex items-center justify-between">
           <Button>Cream button</Button>

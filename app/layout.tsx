@@ -20,11 +20,11 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: EVENT.name,
-  description: EVENT.inviteWording,
+  description: `${EVENT.dateLabel} at ${EVENT.venue}.`,
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8e150e",
+  themeColor: "#96110c",
   width: "device-width",
   initialScale: 1,
 };

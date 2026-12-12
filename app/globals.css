@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* Palette sampled from the invite. Use only these. */
+/* Palette measured from the invite image. Use only these. */
 :root {
-  --cranberry: #8e150e;
-  --cream: #f8e9d2;
-  --pine: #0b5e20;
-  --navy: #262650;
-  --sky: #67a0da;
-  --pink: #f48aa0;
-  --mustard: #f9c640;
-  --orange: #f67b1b;
+  --cranberry: #96110c;
+  --cream: #feecd9;
+  --pine: #03651b;
+  --navy: #28264b;
+  --sky: #659dd7;
+  --pink: #fb859f;
+  --mustard: #fecc55;
+  --orange: #fd6703;
 }
 
 @theme inline {

@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePlayerCtx } from "@/components/player/PlayerShell";
 import { Card } from "@/components/ui/Card";
 import { Avatar } from "@/components/ui/Avatar";
-import { Mug } from "@/components/svg/Mug";
-import { Garland } from "@/components/svg/Garland";
+import { Figures } from "@/components/svg/Figures";
 import { Confetti } from "@/components/svg/Confetti";
 import { Star } from "@/components/svg/Stars";
 import { colorVar } from "@/lib/teamColor";
@@ -94,8 +93,7 @@ export default function TeamPage() {
 function Waiting({ title, accent, text }: { title: string; accent: string; text: string }) {
   return (
     <div className="flex flex-col items-center gap-6 pt-8 text-center">
-      <Garland swags={4} className="h-9 w-full" />
-      <Mug size={96} />
+      <Figures which="right" className="w-3/4 max-w-xs" />
       <h1 className="display text-5xl">
         {title} <em className="text-mustard">{accent}</em>
       </h1>

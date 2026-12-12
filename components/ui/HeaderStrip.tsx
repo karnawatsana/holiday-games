@@ -1,16 +1,16 @@
 import { EVENT } from "@/lib/config";
 
-// Mirrors the invite's top row: five short blocks split by thin cream lines.
-// Scrolls sideways on a phone.
+// Mirrors the invite's top row: short blocks split by thin cream lines.
+// The blocks share the width and wrap onto two lines on a phone.
 export function HeaderStrip() {
-  const blocks = [EVENT.name, EVENT.dateLabel, EVENT.venue, EVENT.teamsNote, EVENT.bringNote];
+  const blocks = [EVENT.name, EVENT.dateLabel, `At the ${EVENT.venue}`];
   return (
-    <nav aria-label="Event details" className="overflow-x-auto border-b border-cream/40 [scrollbar-width:none]">
-      <ul className="label mx-auto flex w-max min-w-full items-stretch justify-start text-[0.8rem] md:justify-center">
+    <nav aria-label="Event details" className="border-b border-cream/40">
+      <ul className="label mx-auto grid max-w-3xl grid-cols-3 text-[0.8rem] leading-tight">
         {blocks.map((b, i) => (
           <li
             key={b}
-            className={`flex min-h-12 items-center whitespace-nowrap px-4 ${i > 0 ? "border-l border-cream/50" : ""}`}
+            className={`flex min-h-14 items-center justify-center px-3 py-2 text-center ${i > 0 ? "border-l border-cream/50" : ""}`}
           >
             {b}
           </li>
