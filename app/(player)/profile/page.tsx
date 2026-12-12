@@ -1,21 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePlayerCtx } from "@/components/player/PlayerShell";
 import { api, ApiError } from "@/lib/client/api";
-import { compressPhoto } from "@/lib/client/compress";
 import { Avatar } from "@/components/ui/Avatar";
-import { PhotoPicker } from "@/components/player/PhotoPicker";
+import { CameraCapture } from "@/components/player/CameraCapture";
 import type { PlayerState } from "@/lib/types";
 
 export default function ProfilePage() {
   const { data, setData } = usePlayerCtx();
-  const [name, setName] = useState("");
+  const [draft, setDraft] = useState<string | null>(null);
+  const name = draft ?? data?.me.name ?? "";
+  const setName = setDraft;
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-
-  useEffect(() => {
-    if (data) setName((n) => n || data.me.name);
-  }, [data]);
+  const [camera, setCamera] = useState(false);
 
   if (!data) return <p className="py-10 text-center text-lg">One moment…</p>;
 
@@ -26,7 +24,7 @@ export default function ProfilePage() {
     try {
       const next = await fn();
       setData(next);
-      setName(next.me.name);
+      setDraft(null);
       setMsg(ok);
     } catch (e) {
       setMsg(e instanceof ApiError ? e.message : "Something went wrong. Please try again.");
@@ -43,22 +41,13 @@ export default function ProfilePage() {
       <div className="flex items-center gap-4">
         <Avatar name={data.me.name} src={data.me.photoUrl} color={data.team?.color ?? "pink"} size={88} />
         <div className="flex flex-col items-start gap-2">
-          <PhotoPicker
+          <button
             disabled={busy}
-            label={data.me.photoUrl ? "Change photo" : "Add a photo"}
-            onPick={(f) =>
-              run(async () => api<PlayerState>("/api/me/photo", { method: "POST", body: await compressPhoto(f) }), "Photo saved.")
-            }
-          />
-          {data.me.photoUrl && (
-            <button
-              disabled={busy}
-              onClick={() => run(() => api<PlayerState>("/api/me/photo", { method: "DELETE" }), "Photo removed.")}
-              className="label min-h-12 px-2 text-base underline underline-offset-4"
-            >
-              Remove photo
-            </button>
-          )}
+            onClick={() => setCamera(true)}
+            className="label min-h-12 rounded-full border-2 border-cream px-6 text-base disabled:opacity-50"
+          >
+            Retake selfie
+          </button>
         </div>
       </div>
 
@@ -87,6 +76,16 @@ export default function ProfilePage() {
       </form>
 
       {msg && <p role="status" className="text-lg">{msg}</p>}
+      {camera && (
+        <CameraCapture
+          busy={busy}
+          onCancel={() => setCamera(false)}
+          onCapture={async (blob) => {
+            await run(() => api<PlayerState>("/api/me/photo", { method: "POST", body: blob }), "Selfie saved.");
+            setCamera(false);
+          }}
+        />
+      )}
     </div>
   );
 }

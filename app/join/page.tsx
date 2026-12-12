@@ -3,10 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EVENT } from "@/lib/config";
 import { api, ApiError } from "@/lib/client/api";
-import { compressPhoto } from "@/lib/client/compress";
 import { Garland } from "@/components/svg/Garland";
 import { Avatar } from "@/components/ui/Avatar";
-import { PhotoPicker } from "@/components/player/PhotoPicker";
+import { CameraCapture } from "@/components/player/CameraCapture";
 
 export default function JoinPage() {
   const router = useRouter();
@@ -17,6 +16,7 @@ export default function JoinPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [focused, setFocused] = useState(false);
+  const [camera, setCamera] = useState(false);
 
   useEffect(() => {
     // Already joined on this phone? Go straight to the team.
@@ -30,17 +30,13 @@ export default function JoinPage() {
     return names.filter((n) => n.toLowerCase().includes(q) && n.toLowerCase() !== q).slice(0, 5);
   }, [name, names]);
 
-  async function pick(f: File) {
-    try {
-      const blob = await compressPhoto(f);
-      setPhoto(blob);
-      setPreview((old) => {
-        if (old) URL.revokeObjectURL(old);
-        return URL.createObjectURL(blob);
-      });
-    } catch {
-      setError("We could not read that photo. You can skip it and add one later.");
-    }
+  function took(blob: Blob) {
+    setPhoto(blob);
+    setPreview((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return URL.createObjectURL(blob);
+    });
+    setCamera(false);
   }
 
   async function join(e: React.FormEvent) {
@@ -50,9 +46,8 @@ export default function JoinPage() {
     setError("");
     try {
       await api("/api/join", { method: "POST", body: JSON.stringify({ name }) });
-      if (photo) {
-        await api("/api/me/photo", { method: "POST", body: photo }).catch(() => {});
-      }
+      // A failed upload is not fatal: the selfie screen asks again after joining.
+      if (photo) await api("/api/me/photo", { method: "POST", body: photo }).catch(() => {});
       router.replace("/team");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not join. Please try again.");
@@ -107,8 +102,15 @@ export default function JoinPage() {
         <div className="flex items-center gap-4">
           <Avatar name={name || "?"} src={preview} color="pink" size={72} />
           <div className="flex flex-col items-start gap-1">
-            <PhotoPicker onPick={pick} label={preview ? "Change photo" : "Add a photo"} disabled={busy} />
-            <span className="text-base opacity-90">Optional. Camera or gallery.</span>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setCamera(true)}
+              className="label min-h-12 rounded-full border-2 border-cream px-6 text-base disabled:opacity-50"
+            >
+              {preview ? "Retake selfie" : "Take your selfie"}
+            </button>
+            <span className="text-base opacity-90">{preview ? "Looking good." : "Needed to join. Live camera only."}</span>
           </div>
         </div>
 
@@ -120,13 +122,14 @@ export default function JoinPage() {
 
         <button
           type="submit"
-          disabled={busy || name.trim().length === 0}
+          disabled={busy || name.trim().length === 0 || !photo}
           className="btn label mt-auto min-h-14 rounded-full bg-cream px-8 text-lg text-cranberry active:scale-95 disabled:opacity-50"
         >
           {busy ? "Joining…" : "Join"}
         </button>
         <p className="text-center text-base opacity-90">Not on the list? No problem. Type your name and the host will place you.</p>
       </form>
+      {camera && <CameraCapture onCapture={took} onCancel={() => setCamera(false)} />}
     </main>
   );
 }

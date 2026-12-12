@@ -2,8 +2,8 @@
 // the header strip and the big screen.
 export const EVENT = {
   name: "The Family Holiday Games",
-  // Edit the full date here. The invite only says "the 19th, in the morning".
-  dateLabel: "19th, Morning",
+  // Edit the date here. It shows on the splash, header strip and join screen.
+  dateLabel: "19th December",
   venue: "Karjat Villa",
   teamsNote: "Teams announced on the day",
   bringNote: "Bring comfortable shoes and clothes",

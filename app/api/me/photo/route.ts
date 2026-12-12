@@ -2,7 +2,7 @@ import { admin } from "@/lib/supabase/admin";
 import { playerFromRequest } from "@/lib/server/auth";
 import { playerState } from "@/lib/server/state";
 
-// Body is the raw JPEG (already shrunk to ~600px in the browser). DELETE removes it.
+// Body is the raw JPEG selfie (a ~600px square from the live camera). Players can retake it but not remove it.
 export async function POST(req: Request) {
   const p = await playerFromRequest(req);
   if (!p) return Response.json({ error: "not_joined" }, { status: 401 });
@@ -19,14 +19,5 @@ export async function POST(req: Request) {
   if (error) return Response.json({ error: "Photo upload failed. Please try again." }, { status: 500 });
   const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/photos/${path}?v=${Date.now()}`;
   const { data } = await db.from("players").update({ photo_url: url }).eq("id", p.id).select("*").single();
-  return Response.json(await playerState(data!));
-}
-
-export async function DELETE(req: Request) {
-  const p = await playerFromRequest(req);
-  if (!p) return Response.json({ error: "not_joined" }, { status: 401 });
-  const db = admin();
-  await db.storage.from("photos").remove([`${p.id}.jpg`]);
-  const { data } = await db.from("players").update({ photo_url: null }).eq("id", p.id).select("*").single();
   return Response.json(await playerState(data!));
 }

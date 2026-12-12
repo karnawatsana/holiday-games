@@ -5,6 +5,7 @@ import { createContext, useContext } from "react";
 import { EVENT } from "@/lib/config";
 import { Garland } from "@/components/svg/Garland";
 import { usePlayer } from "@/lib/client/usePlayer";
+import { SelfieGate } from "./SelfieGate";
 
 type Ctx = ReturnType<typeof usePlayer>;
 const PlayerCtx = createContext<Ctx | null>(null);
@@ -34,6 +35,7 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
           </p>
         )}
         <main className="flex-1 px-5 pb-28 pt-2">{children}</main>
+        {player.data && !player.data.me.photoUrl && <SelfieGate onDone={player.setData} />}
         <nav
           aria-label="Main"
           className="fixed inset-x-0 bottom-0 z-40 border-t border-cream/40 bg-cranberry pb-[env(safe-area-inset-bottom)]"

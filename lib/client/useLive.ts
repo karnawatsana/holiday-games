@@ -13,7 +13,9 @@ export function useLive<T>(fetcher: () => Promise<T>, tables: string[], pollMs =
   const [rtOk, setRtOk] = useState(false);
   const [grace, setGrace] = useState(true);
   const fetchRef = useRef(fetcher);
-  fetchRef.current = fetcher;
+  useEffect(() => {
+    fetchRef.current = fetcher;
+  });
 
   const refresh = useCallback(async () => {
     try {
