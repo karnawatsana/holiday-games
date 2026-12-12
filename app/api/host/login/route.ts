@@ -8,6 +8,10 @@ export async function POST(req: Request) {
   const ok = pinMatches(String(body.pin ?? ""));
   noteAttempt(ip, ok);
   if (!ok) return Response.json({ error: "That PIN is not right." }, { status: 401 });
+  // The PIN is right, but a session cannot be signed without the secret. Say so, instead of looping silently.
+  if (!process.env.SESSION_SECRET) {
+    return Response.json({ error: "The site is missing its SESSION_SECRET setting. Add it in Vercel, then redeploy." }, { status: 500 });
+  }
   return Response.json({ ok: true }, { headers: { "Set-Cookie": sessionCookie(makeSession()) } });
 }
 
