@@ -1,6 +1,7 @@
 "use client";
 import { Card } from "@/components/ui/Card";
 import { Countdown } from "@/components/Countdown";
+import { VotePanel } from "@/components/player/VotePanel";
 import { Mug } from "@/components/svg/Mug";
 import { api } from "@/lib/client/api";
 import { useLive } from "@/lib/client/useLive";
@@ -28,6 +29,7 @@ export default function Page() {
                 <Countdown endsAt={data.timer.endsAt} pausedMs={data.timer.pausedMs} skew={data.skew} sizeClass="text-7xl" warnClass="text-cranberry" />
               </div>
             )}
+            {g.isVote && <VotePanel />}
             {g.rules && (
               <section>
                 <h2 className="label text-sm">The rules</h2>

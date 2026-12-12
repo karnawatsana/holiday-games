@@ -8,6 +8,7 @@ import { useHost } from "@/components/host/HostShell";
 import { useHostGames } from "@/components/host/useHostGames";
 import { Title } from "@/components/ui/Title";
 import { Card } from "@/components/ui/Card";
+import { VoteConsole } from "@/components/host/VoteConsole";
 
 type Cell = string | boolean;
 type Draft = { mode: "values" | "order"; cells: Record<string, Record<string, Cell>>; override: Record<string, string>; order: string[] };
@@ -123,7 +124,13 @@ export default function ResultsPage() {
         {game.scoringType === "combined_time" && ` A miss counts as ${game.config.missSeconds ?? 60} seconds.`}
         {game.multiplier > 1 && ` Points count x${game.multiplier}.`}
       </p>
-      {game.scoringType === "vote" && <p className="rounded-2xl bg-mustard px-4 py-3 text-lg text-navy">The Naughty or Nice vote fills these in automatically (step 7). You can still type points by hand.</p>}
+      {game.scoringType === "vote" && (
+        <>
+          <VoteConsole />
+          <h2 className="display text-3xl">Points by <em className="text-mustard">hand</em></h2>
+          <p className="text-lg">The vote fills these in once every team has drunk. Only type here to override it.</p>
+        </>
+      )}
 
       <div className="flex gap-3" role="group" aria-label="How to enter results">
         {(["values", "order"] as const).map((m) => (

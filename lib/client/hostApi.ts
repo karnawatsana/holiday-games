@@ -28,3 +28,8 @@ import type { HostPlayState } from "@/lib/types";
 export const fetchHostPlay = () => hostFetch<HostPlayState>("/api/host/play");
 export const playAct = (body: Record<string, unknown>) =>
   hostFetch<HostPlayState>("/api/host/play", { method: "POST", body: JSON.stringify(body) });
+
+import type { HostVoteState } from "@/lib/types";
+export const fetchHostVote = () => hostFetch<HostVoteState>("/api/host/vote");
+export const voteAct = (body: Record<string, unknown>) =>
+  hostFetch<HostVoteState>("/api/host/vote", { method: "POST", body: JSON.stringify(body) });

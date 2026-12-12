@@ -1,4 +1,5 @@
 import "server-only";
+import { votePublic } from "./vote";
 import { admin } from "@/lib/supabase/admin";
 import { activeTeams, loadStandings } from "./results";
 import type { BoardState } from "@/lib/types";
@@ -11,7 +12,7 @@ export async function loadBoard(): Promise<BoardState> {
   const db = admin();
   const [{ data: ev }, { data: games }, { data: ann }, { data: players }, standings, teams] = await Promise.all([
     db.from("event").select("*").eq("id", 1).single(),
-    db.from("games").select("id,name,position,status,is_finale,show_to_players").order("position"),
+    db.from("games").select("id,name,position,status,is_finale,show_to_players,scoring_type").order("position"),
     db.from("announcements").select("id,message,created_at").order("created_at", { ascending: false }).limit(1),
     db.from("players").select("joined_at").eq("is_fake", false),
     loadStandings(),
@@ -67,6 +68,7 @@ export async function loadBoard(): Promise<BoardState> {
     currentGame: current ? { id: current.id, name: current.name, isFinale: !!current.is_finale } : null,
     nextGame: next?.name ?? null,
     gamesLeft: upcoming.length,
+    vote: current?.scoring_type === "vote" ? await votePublic() : null,
     timer,
     announcement: fresh ? { id: latest.id, message: latest.message } : null,
     standings,

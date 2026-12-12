@@ -66,6 +66,7 @@ export type BoardState = {
   currentGame: { id: string; name: string; isFinale: boolean } | null;
   nextGame: string | null;
   gamesLeft: number;
+  vote: VotePublic | null;
   timer: { endsAt: number | null; pausedMs: number | null } | null;
   announcement: { id: string; message: string } | null;
   standings: _Standings;
@@ -81,7 +82,7 @@ export type PlayState = {
   serverNow: number;
   phase: "before" | "live" | "finished";
   /** The live game, only while the host is showing it to players. */
-  game: { id: string; name: string; rules: string; prepare: string; isFinale: boolean } | null;
+  game: { id: string; name: string; rules: string; prepare: string; isFinale: boolean; isVote: boolean } | null;
   timer: TimerState | null;
   /** Name of the next game, when the host has made it visible. */
   nextGame: string | null;
@@ -94,4 +95,49 @@ export type HostPlayState = {
   timer: TimerState | null;
   games: GameRow[];
   announcements: { id: string; message: string; createdAt: string }[];
+};
+
+// ---- Naughty or Nice Shots ------------------------------------------------
+export type VoteTeam = { id: string; name: string; color: import("./config").TeamColorKey };
+export type VoteCandidate = { id: string; name: string; photoUrl: string | null };
+export type VoteTally = (VoteTeam & { points: number })[];
+
+/** What a phone (or the big screen) may know about the current round. The
+ *  lemon is only included once the host has revealed it. */
+export type VoteRoundPublic = {
+  id: string;
+  status: "open" | "closed" | "revealed";
+  drinking: VoteTeam;
+  candidates: VoteCandidate[];
+  votesIn: number;
+  votesNeeded: number;
+  lemonPlayerId: string | null;
+  /** Revealed only: each guessing team and whether it was right. */
+  outcome: (VoteTeam & { right: boolean })[] | null;
+};
+export type VotePublic = {
+  round: VoteRoundPublic | null;
+  tally: VoteTally;
+  roundsDone: number;
+  roundsTotal: number;
+};
+export type VotePhone = VotePublic & {
+  /** This phone's team, or null while teams are hidden or the player is Unassigned. */
+  myTeamId: string | null;
+  myGuess: string | null;
+};
+
+export type HostVoteRound = {
+  teamId: string;
+  status: "none" | "pending" | "open" | "closed" | "revealed";
+  lemonPlayerId: string | null;
+  votes: { teamId: string; playerId: string }[];
+  isCurrent: boolean;
+};
+export type HostVoteState = {
+  gameId: string | null;
+  teams: (VoteTeam & { players: VoteCandidate[] })[];
+  rounds: HostVoteRound[];
+  tally: VoteTally;
+  complete: boolean;
 };

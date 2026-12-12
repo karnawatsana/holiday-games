@@ -10,6 +10,7 @@ import { Confetti } from "@/components/svg/Confetti";
 import { Garland } from "@/components/svg/Garland";
 import { Figures } from "@/components/svg/Figures";
 import { Countdown } from "@/components/Countdown";
+import { VoteBoard } from "./VoteBoard";
 import { FinaleProgress } from "./FinaleProgress";
 
 type Data = BoardState & { skew: number };
@@ -119,6 +120,7 @@ function Live({ data }: { data: Data }) {
             <>
               <p className="label text-[1.2em]">{data.currentGame.isFinale ? "The finale" : "Now playing"}</p>
               <h1 className="display text-[3.6em] leading-[0.95]">{data.currentGame.name}</h1>
+              {data.vote && <VoteBoard vote={data.vote} />}
               {data.timer && <Countdown endsAt={data.timer.endsAt} pausedMs={data.timer.pausedMs} skew={data.skew} />}
             </>
           ) : (
@@ -129,7 +131,7 @@ function Live({ data }: { data: Data }) {
           )}
           {data.finale && <FinaleProgress finale={data.finale} />}
           <div className="mt-auto flex items-center gap-[1em]">
-            <div className="w-[7em]">{url && <QrCode url={url} />}</div>
+            <div className={data.vote ? "w-[5em]" : "w-[7em]"}>{url && <QrCode url={url} />}</div>
             <p className="label text-[0.9em]">Late? Scan to join.</p>
           </div>
         </div>

@@ -60,7 +60,7 @@ export default function GamesPage() {
                   />
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Link href={`/host/games/${game.id}`} className="btn label inline-flex min-h-12 items-center rounded-full bg-pine px-6 text-base text-cream">Enter results</Link>
+                  <Link href={`/host/games/${game.id}`} className="btn label inline-flex min-h-12 items-center rounded-full bg-pine px-6 text-base text-cream">{game.scoringType === "vote" ? "Run the vote" : "Enter results"}</Link>
                   <button onClick={() => setEditing(editing === game.id ? null : game.id)} className="btn label min-h-12 rounded-full border-2 border-navy px-6 text-base">
                     {editing === game.id ? "Close" : "Edit"}
                   </button>

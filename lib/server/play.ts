@@ -23,7 +23,7 @@ export async function playState(): Promise<PlayState> {
   const db = admin();
   const [{ data: ev }, { data: games }] = await Promise.all([
     db.from("event").select("*").eq("id", 1).single(),
-    db.from("games").select("id,name,rules,prepare,is_finale,show_to_players,status,position").order("position"),
+    db.from("games").select("id,name,rules,prepare,is_finale,show_to_players,status,position,scoring_type").order("position"),
   ]);
   const cur = (games ?? []).find((g) => g.id === ev?.current_game_id && g.show_to_players) ?? null;
   const upcoming = (games ?? []).filter((g) => g.status === "upcoming" && g.id !== ev?.current_game_id);
@@ -31,7 +31,7 @@ export async function playState(): Promise<PlayState> {
   return {
     serverNow: Date.now(),
     phase: (ev?.phase ?? "before") as PlayState["phase"],
-    game: cur ? { id: cur.id, name: cur.name, rules: cur.rules ?? "", prepare: cur.prepare ?? "", isFinale: !!cur.is_finale } : null,
+    game: cur ? { id: cur.id, name: cur.name, rules: cur.rules ?? "", prepare: cur.prepare ?? "", isFinale: !!cur.is_finale, isVote: cur.scoring_type === "vote" } : null,
     timer: cur ? timerOf(ev) : null,
     nextGame: next?.name ?? null,
     gamesLeft: upcoming.length,
