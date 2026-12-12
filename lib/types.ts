@@ -10,3 +10,26 @@ export type PlayerState = {
   unassigned: boolean;
   teamHidden: boolean;
 };
+
+export type HostTeam = { id: string; position: number; name: string; color: TeamColorKey; active: boolean };
+export type HostPlayer = {
+  id: string;
+  name: string;
+  photoUrl: string | null;
+  teamId: string | null;
+  isCaptain: boolean;
+  joined: boolean;
+  hasDevice: boolean;
+};
+export type HostState = {
+  event: {
+    teamCount: 3 | 4;
+    activeColors: TeamColorKey[];
+    hideTeams: boolean;
+    teamsRevealed: boolean;
+    teamsLocked: boolean;
+    phase: string;
+  };
+  teams: HostTeam[];
+  players: HostPlayer[];
+};
