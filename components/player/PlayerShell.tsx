@@ -1,0 +1,63 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { createContext, useContext } from "react";
+import { EVENT } from "@/lib/config";
+import { Garland } from "@/components/svg/Garland";
+import { usePlayer } from "@/lib/client/usePlayer";
+
+type Ctx = ReturnType<typeof usePlayer>;
+const PlayerCtx = createContext<Ctx | null>(null);
+export const usePlayerCtx = () => useContext(PlayerCtx)!;
+
+const TABS = [
+  { href: "/team", label: "My team" },
+  { href: "/play", label: "Play" },
+  { href: "/scoreboard", label: "Scores" },
+  { href: "/profile", label: "Me" },
+];
+
+// Header, bottom tabs and the "reconnecting" pill for every player screen.
+export function PlayerShell({ children }: { children: React.ReactNode }) {
+  const player = usePlayer();
+  const path = usePathname();
+  return (
+    <PlayerCtx.Provider value={player}>
+      <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
+        <header>
+          <Garland swags={6} className="h-9 w-full" />
+          <p className="label -mt-1 px-5 pb-1 text-center text-sm">{EVENT.name}</p>
+        </header>
+        {player.reconnecting && (
+          <p role="status" className="label mx-auto mb-2 rounded-full bg-cream px-4 py-1 text-sm text-cranberry">
+            Reconnecting…
+          </p>
+        )}
+        <main className="flex-1 px-5 pb-28 pt-2">{children}</main>
+        <nav
+          aria-label="Main"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-cream/40 bg-cranberry pb-[env(safe-area-inset-bottom)]"
+        >
+          <ul className="mx-auto flex max-w-xl">
+            {TABS.map((t) => {
+              const on = path === t.href;
+              return (
+                <li key={t.href} className="flex-1">
+                  <Link
+                    href={t.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`label flex min-h-14 items-center justify-center text-sm ${
+                      on ? "border-t-4 border-mustard text-mustard" : "border-t-4 border-transparent"
+                    }`}
+                  >
+                    {t.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </PlayerCtx.Provider>
+  );
+}

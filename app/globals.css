@@ -111,3 +111,12 @@ button, a.btn, input, select, textarea { min-height: 48px; }
   .bar-fill { transition: none !important; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Team reveal: a gentle pop-in. */
+@keyframes reveal-pop {
+  0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+  70% { transform: scale(1.04) rotate(0.5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.reveal-pop { animation: reveal-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .reveal-pop { animation: none !important; } }
