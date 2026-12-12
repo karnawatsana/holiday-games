@@ -127,6 +127,18 @@ Event tab. Download results, the scoreboard and the people list as CSV, or every
 - **The QR code shows the wrong address:** set `NEXT_PUBLIC_SITE_URL` and redeploy.
 - **Someone is on the wrong phone or cannot get back in:** Roster, tap the person, then "sign in on another phone".
 
+## Test it with six phones
+
+`scripts/six-phones.cjs` opens six browser windows as phones, plus a host and a big screen. They join, play games, vote, solve the finale and finish on the podium, and it prints how long each host change took to reach every screen. Run it on the deployed site a few days before, on an event with no scores yet:
+
+```bash
+npm i -D playwright
+npx playwright install chromium
+BASE_URL=https://your-site.vercel.app HOST_PIN=1234 node scripts/six-phones.cjs
+```
+
+It refuses to run if the event already has scores, and it resets the event and removes its six test people when it ends. On a good connection, host changes should reach every screen within about 2 seconds. If the numbers are nearer 5 seconds, live updates are falling back to checking every 5 seconds, which still works.
+
 ## For developers
 
 ```bash
