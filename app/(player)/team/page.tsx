@@ -8,9 +8,11 @@ import { Confetti } from "@/components/svg/Confetti";
 import { Star } from "@/components/svg/Stars";
 import { colorVar } from "@/lib/teamColor";
 import { TEAM_COLORS } from "@/lib/config";
+import { useStandings, ordinal } from "@/lib/client/useStandings";
 
 export default function TeamPage() {
   const { data } = usePlayerCtx();
+  const standings = useStandings().data;
   const [burst, setBurst] = useState(0);
   const [reveal, setReveal] = useState(false);
   const wasHidden = useRef(false);
@@ -64,7 +66,17 @@ export default function TeamPage() {
             <p className="label mt-1 text-sm">{TEAM_COLORS[t.color].name}</p>
           </div>
         </div>
-        <p className="mt-4 text-lg">Points and rank will show here once the games begin.</p>
+        {(() => {
+          const row = standings?.teams.find((x) => x.id === t.id);
+          const played = standings?.games.some((g) => g.complete);
+          return row && played ? (
+            <p className="mt-4 text-lg">
+              <span className="display text-4xl">{row.total}</span> points · <strong>{ordinal(row.rank)}</strong> place
+            </p>
+          ) : (
+            <p className="mt-4 text-lg">Points and rank will show here once the games begin.</p>
+          );
+        })()}
       </Card>
 
       <section aria-labelledby="mates">

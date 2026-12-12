@@ -33,3 +33,23 @@ export type HostState = {
   teams: HostTeam[];
   players: HostPlayer[];
 };
+
+import type { GameConfig, Raw, ScoringType } from "./scoring";
+export type { Standings } from "./standings";
+
+export type GameRow = {
+  id: string;
+  position: number;
+  name: string;
+  rules: string;
+  prepare: string;
+  scoringType: ScoringType;
+  multiplier: number;
+  timerSeconds: number | null;
+  isFinale: boolean;
+  showToPlayers: boolean;
+  status: "upcoming" | "live" | "done";
+  config: GameConfig;
+};
+export type ResultEntryRow = { gameId: string; teamId: string; raw: Raw; overridePoints: number | null };
+export type HostGamesState = { games: GameRow[]; results: ResultEntryRow[]; canUndo: boolean };
