@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { TeamColorKey } from "@/lib/config";
 import { colorVar } from "@/lib/teamColor";
+import { ordinal } from "@/lib/client/useStandings";
 
 type PodiumTeam = { id: string; name: string; color: TeamColorKey; total: number; rank: number };
 
@@ -16,7 +17,7 @@ const MEDAL: Record<number, { fill: string; label: string; height: number }> = {
  * (the big screen uses a large font size, phones a smaller one).
  * Ties share a step: two teams tied for first both stand on gold.
  */
-export function Podium({ teams }: { teams: PodiumTeam[] }) {
+export function Podium({ teams, compact = false }: { teams: PodiumTeam[]; compact?: boolean }) {
   const [up, setUp] = useState(false);
   useEffect(() => {
     const id = requestAnimationFrame(() => setUp(true));
@@ -31,19 +32,19 @@ export function Podium({ teams }: { teams: PodiumTeam[] }) {
 
   return (
     <div className="flex flex-col items-center gap-[1.2em]">
-      <ol className="flex items-end justify-center gap-[0.8em]" aria-label="Final podium">
+      <ol className={`flex items-end justify-center ${compact ? "gap-[0.6em]" : "gap-[0.8em]"}`} aria-label="Final podium">
         {arranged.map((t) => {
           const m = MEDAL[t.rank];
           return (
-            <li key={t.id} className="flex w-[11em] flex-col items-center text-center">
+            <li key={t.id} className={`flex flex-col items-center text-center ${compact ? "w-[5.6em]" : "w-[11em]"}`}>
               <span className="mb-[0.4em] h-[1.6em] w-[1.6em] rounded-full ring-[0.2em] ring-cream" style={{ background: colorVar(t.color) }} aria-hidden="true" />
-              <span className="display text-[1.5em] leading-tight">{t.name}</span>
+              <span className={`display leading-tight ${compact ? "text-[1em]" : "text-[1.5em]"}`}>{t.name}</span>
               <span className="label mb-[0.4em] text-[1em]">{t.total} points</span>
               <div
                 className="podium-block flex w-full items-start justify-center rounded-t-[0.8em] pt-[0.4em] text-navy"
-                style={{ background: m.fill, height: up ? `${m.height}em` : "0.5em", transitionDelay: `${(3 - t.rank) * 0.35}s` }}
+                style={{ background: m.fill, height: up ? `${m.height * (compact ? 0.6 : 1)}em` : "0.5em", transitionDelay: `${(3 - t.rank) * 0.35}s` }}
               >
-                <span className="display text-[3.4em] leading-none">{t.rank}</span>
+                <span className={`display leading-none ${compact ? "text-[2.2em]" : "text-[3.4em]"}`}>{t.rank}</span>
                 <span className="sr-only">{m.label}</span>
               </div>
             </li>
@@ -51,11 +52,11 @@ export function Podium({ teams }: { teams: PodiumTeam[] }) {
         })}
       </ol>
       {rest.length > 0 && (
-        <ul className="label flex gap-[2em] text-[1.1em]">
+        <ul className={`label flex ${compact ? "flex-col gap-[0.4em] text-[1em]" : "gap-[2em] text-[1.1em]"}`}>
           {rest.map((t) => (
             <li key={t.id} className="flex items-center gap-[0.5em]">
               <span className="h-[1em] w-[1em] rounded-full ring-[0.15em] ring-cream" style={{ background: colorVar(t.color) }} aria-hidden="true" />
-              {t.rank}th · {t.name} · {t.total}
+              {ordinal(t.rank)} · {t.name} · {t.total}
             </li>
           ))}
         </ul>

@@ -52,11 +52,11 @@ export function Board() {
     <main className="board relative flex min-h-dvh flex-col overflow-hidden p-[1.2em] pb-[1em]">
       {data.announcement && (
         <div role="alert" key={data.announcement.id} className="banner-in fixed inset-x-[1.2em] top-[1.2em] z-40 rounded-[1em] bg-cream px-[1.5em] py-[1em] text-navy">
-          <p className="label text-[0.8em]">Announcement</p>
+          <p className="label text-[1em]">Announcement</p>
           <p className="display text-[2.6em] leading-tight">{data.announcement.message}</p>
         </div>
       )}
-      {reconnecting && <p role="status" className="label fixed bottom-[0.8em] right-[1em] z-30 rounded-full bg-cream px-[1em] py-[0.3em] text-[0.8em] text-cranberry">Reconnecting…</p>}
+      {reconnecting && <p role="status" className="label fixed bottom-[0.8em] right-[1em] z-30 rounded-full bg-cream px-[1em] py-[0.3em] text-[1em] text-cranberry">Reconnecting…</p>}
 
       {data.phase === "before" && <Before data={data} />}
       {data.phase === "live" && <Live data={data} />}
@@ -132,7 +132,7 @@ function Live({ data }: { data: Data }) {
           {data.finale && <FinaleProgress finale={data.finale} />}
           <div className="mt-auto flex items-center gap-[1em]">
             <div className={data.vote ? "w-[5em]" : "w-[7em]"}>{url && <QrCode url={url} />}</div>
-            <p className="label text-[0.9em]">Late? Scan to join.</p>
+            <p className="label text-[1em]">Late? Scan to join.</p>
           </div>
         </div>
 

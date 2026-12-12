@@ -38,3 +38,8 @@ import type { HostFinale } from "@/lib/types";
 export const fetchHostFinale = () => hostFetch<HostFinale>("/api/host/finale");
 export const finaleAct = (body: Record<string, unknown>) =>
   hostFetch<HostFinale>("/api/host/finale", { method: "POST", body: JSON.stringify(body) });
+
+export type HostEvent = { phase: "before" | "live" | "finished"; rehearsal: { players: number; games: number } };
+export const fetchHostEvent = () => hostFetch<HostEvent>("/api/host/event");
+export const eventAct = (body: Record<string, unknown>) =>
+  hostFetch<HostEvent>("/api/host/event", { method: "POST", body: JSON.stringify(body) });

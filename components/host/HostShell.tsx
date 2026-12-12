@@ -17,6 +17,7 @@ const TABS = [
   { href: "/host/roster", label: "Roster" },
   { href: "/host/games", label: "Games" },
   { href: "/host/finale", label: "Finale" },
+  { href: "/host/event", label: "Event" },
 ];
 const TABLES = ["players", "teams", "event"];
 
@@ -50,11 +51,11 @@ export function HostShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <nav aria-label="Host sections">
-            <ul className="flex border-b border-cream/40">
+            <ul className="flex flex-wrap border-b border-cream/40">
               {TABS.map((t) => {
                 const on = t.href === "/host" ? path === "/host" : path.startsWith(t.href);
                 return (
-                  <li key={t.href} className="flex-1">
+                  <li key={t.href} className="min-w-[30%] flex-1">
                     <Link
                       href={t.href}
                       aria-current={on ? "page" : undefined}

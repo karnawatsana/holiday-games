@@ -37,7 +37,7 @@ export default function DesignPage() {
             {TEAM_COLOR_KEYS.map((k) => (
               <div key={k} className="flex flex-col items-center gap-2">
                 <span className="h-14 w-14 rounded-full ring-4 ring-cream" style={{ background: `var(--${k})` }} />
-                <span className="label text-center text-[0.7rem]">{TEAM_COLORS[k].name}</span>
+                <span className="label text-center text-sm">{TEAM_COLORS[k].name}</span>
               </div>
             ))}
           </div>

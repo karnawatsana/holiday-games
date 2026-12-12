@@ -133,7 +133,7 @@ function WordBoard({ view, onUpdate }: { view: View; onUpdate: (v: View) => void
     <section aria-label="Word board">
       <h2 className="label text-sm">Your word board</h2>
       <p className="mt-1 text-lg">Type each letter card your team finds, in any order.</p>
-      <div className="mt-3 flex justify-between gap-2">
+      <div className="mt-3 flex justify-between gap-1">
         {Array.from({ length: view.slots }, (_, i) => (
           <input
             key={i}
@@ -148,7 +148,7 @@ function WordBoard({ view, onUpdate }: { view: View; onUpdate: (v: View) => void
             onKeyDown={(e) => {
               if (e.key === "Backspace" && !letters[i].replace(".", "")) refs.current[i - 1]?.focus();
             }}
-            className="display h-16 min-w-0 flex-1 rounded-2xl border-2 border-navy bg-cream text-center text-3xl uppercase disabled:opacity-60"
+            className="display h-16 min-w-12 flex-1 rounded-2xl border-2 border-navy bg-cream text-center text-3xl uppercase disabled:opacity-60"
           />
         ))}
       </div>

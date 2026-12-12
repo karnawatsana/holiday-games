@@ -99,7 +99,7 @@ export function TeamCard({
                 <Avatar name={p.name} src={p.photoUrl} color={team?.color ?? "pink"} size={44} />
                 <span className="min-w-0 flex-1 break-words text-lg leading-tight">{p.name}</span>
                 {p.isCaptain && <Star size={20} color="var(--orange)" />}
-                <span className="label text-[0.7rem]">{p.joined ? "" : "Not joined"}</span>
+                <span className="label text-sm">{p.joined ? "" : "Not joined"}</span>
               </button>
             </li>
           ))}

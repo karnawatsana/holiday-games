@@ -6,13 +6,14 @@ import { EVENT } from "@/lib/config";
 import { Garland } from "@/components/svg/Garland";
 import { usePlayer } from "@/lib/client/usePlayer";
 import { SelfieGate } from "./SelfieGate";
+import { PodiumScreen } from "./PodiumScreen";
 
 type Ctx = ReturnType<typeof usePlayer>;
 const PlayerCtx = createContext<Ctx | null>(null);
 export const usePlayerCtx = () => useContext(PlayerCtx)!;
 
 const TABS = [
-  { href: "/team", label: "My team" },
+  { href: "/team", label: "Team" },
   { href: "/play", label: "Play" },
   { href: "/scoreboard", label: "Scores" },
   { href: "/profile", label: "Me" },
@@ -24,6 +25,7 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [dismissed, setDismissed] = useState<string | null>(null);
   const banner = player.data?.announcement;
+  const finished = player.data?.event.phase === "finished";
   return (
     <PlayerCtx.Provider value={player}>
       <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
@@ -44,7 +46,9 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         )}
-        <main className="flex-1 px-5 pb-28 pt-2">{children}</main>
+        <main className="flex-1 px-5 pb-28 pt-2">
+          {finished && (path === "/team" || path === "/play") ? <PodiumScreen myTeamId={player.data?.team?.id ?? null} /> : children}
+        </main>
         {player.data && !player.data.me.photoUrl && <SelfieGate onDone={player.setData} />}
         <nav
           aria-label="Main"

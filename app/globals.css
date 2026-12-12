@@ -25,6 +25,16 @@
   --font-label: var(--font-outfit), "Figtree", system-ui, sans-serif;
 }
 
+/* Nothing smaller than 18 px, anywhere: the small sizes are lifted to the body size. */
+@theme {
+  --text-xs: 1.125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1.125rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.5;
+}
+
 html {
   background: var(--cranberry);
   color: var(--cream);

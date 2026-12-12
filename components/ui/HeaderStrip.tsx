@@ -6,7 +6,7 @@ export function HeaderStrip() {
   const blocks = [EVENT.name, EVENT.dateLabel, `At the ${EVENT.venue}`];
   return (
     <nav aria-label="Event details" className="border-b border-cream/40">
-      <ul className="label mx-auto grid max-w-3xl grid-cols-3 text-[0.8rem] leading-tight">
+      <ul className="label mx-auto grid max-w-3xl grid-cols-3 text-sm leading-tight">
         {blocks.map((b, i) => (
           <li
             key={b}

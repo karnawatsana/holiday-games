@@ -44,11 +44,12 @@ export async function persistGame(gameId: string) {
       return { teamId: t.id, raw: r?.raw ?? {}, overridePoints: r?.override_points ?? null };
     }),
   );
-  for (const s of scored) {
-    if ((rows ?? []).some((x) => x.team_id === s.teamId)) {
-      await db.from("results").update({ rank: s.rank, points: s.basePoints }).eq("game_id", gameId).eq("team_id", s.teamId);
-    }
-  }
+  // One update per team, all at once: this runs for every game in a rehearsal.
+  await Promise.all(
+    scored
+      .filter((s) => (rows ?? []).some((x) => x.team_id === s.teamId))
+      .map((s) => db.from("results").update({ rank: s.rank, points: s.basePoints }).eq("game_id", gameId).eq("team_id", s.teamId)),
+  );
 }
 
 export const toGameRow = (g: Record<string, unknown>): GameRow => ({
