@@ -13,8 +13,8 @@ const HostCtx = createContext<Ctx | null>(null);
 export const useHost = () => useContext(HostCtx)!;
 
 const TABS = [
-  { href: "/host", label: "Overview" },
-  { href: "/host/roster", label: "Roster" },
+  { href: "/host", label: "Home" },
+  { href: "/host/roster", label: "People" },
   { href: "/host/games", label: "Games" },
   { href: "/host/finale", label: "Finale" },
   { href: "/host/event", label: "Event" },
@@ -34,14 +34,14 @@ export function HostShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto max-w-5xl px-4 pb-16">
         <header className="pt-2">
           <Garland swags={8} className="h-9 w-full" />
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-            <p className="label text-sm">Host console</p>
+          <div className="flex items-center gap-3 pb-1">
+            <p className="label mr-auto text-sm">Host</p>
             {live.reconnecting && <span role="status" className="label rounded-full bg-cream px-3 py-1 text-xs text-cranberry">Reconnecting…</span>}
-            <a href="/board" target="_blank" rel="noreferrer" className="label inline-flex min-h-12 items-center px-2 text-sm underline underline-offset-4">
-              Open big screen
+            <a href="/board" target="_blank" rel="noreferrer" className="label inline-flex min-h-12 items-center px-1 text-sm underline underline-offset-4">
+              Big screen
             </a>
             <button
-              className="label min-h-12 px-2 text-sm underline underline-offset-4"
+              className="label min-h-12 px-1 text-sm underline underline-offset-4"
               onClick={async () => {
                 await hostFetch("/api/host/login", { method: "DELETE" });
                 location.reload();
@@ -51,15 +51,15 @@ export function HostShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <nav aria-label="Host sections">
-            <ul className="flex flex-wrap border-b border-cream/40">
+            <ul className="grid grid-cols-5 border-b border-cream/40">
               {TABS.map((t) => {
                 const on = t.href === "/host" ? path === "/host" : path.startsWith(t.href);
                 return (
-                  <li key={t.href} className="min-w-[30%] flex-1">
+                  <li key={t.href}>
                     <Link
                       href={t.href}
                       aria-current={on ? "page" : undefined}
-                      className={`label flex min-h-12 items-center justify-center text-sm ${on ? "border-b-4 border-mustard text-mustard" : "border-b-4 border-transparent"}`}
+                      className={`label flex min-h-12 items-center justify-center px-0 text-sm !normal-case !tracking-normal ${on ? "border-b-4 border-mustard text-mustard" : "border-b-4 border-transparent"}`}
                     >
                       {t.label}
                     </Link>

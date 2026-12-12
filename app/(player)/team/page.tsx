@@ -81,12 +81,12 @@ export default function TeamPage() {
 
       <section aria-labelledby="mates">
         <h2 id="mates" className="label mb-3 text-sm">Your teammates ({t.members.length})</h2>
-        <ul className="grid grid-cols-2 gap-3">
+        <ul className="flex flex-col gap-3">
           {t.members.map((m) => (
-            <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-cream p-3 text-navy">
-              <Avatar name={m.name} src={m.photoUrl} color={t.color} size={56} />
+            <li key={m.id} className="flex items-center gap-4 rounded-2xl bg-cream p-3 text-navy">
+              <Avatar name={m.name} src={m.photoUrl} color={t.color} size={64} />
               <span className="min-w-0">
-                <span className="block break-words text-lg leading-tight">{m.name}</span>
+                <span className="block break-words text-xl leading-tight">{m.name}</span>
                 {m.id === data.me.id && <span className="label block text-xs">You</span>}
                 {m.isCaptain && (
                   <span className="label flex items-center gap-1 text-xs">

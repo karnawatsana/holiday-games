@@ -99,14 +99,14 @@ export default function JoinPage() {
           )}
         </div>
 
-        <div className="flex items-center gap-4">
-          <Avatar name={name || "?"} src={preview} color="pink" size={72} />
-          <div className="flex flex-col items-start gap-1">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <Avatar name={name || "?"} src={preview} color="pink" size={96} />
+          <div className="flex flex-col items-center gap-1">
             <button
               type="button"
               disabled={busy}
               onClick={() => setCamera(true)}
-              className="label min-h-12 rounded-full border-2 border-cream px-6 text-base disabled:opacity-50"
+              className="label min-h-12 whitespace-nowrap rounded-full border-2 border-cream px-6 text-base disabled:opacity-50"
             >
               {preview ? "Retake selfie" : "Take your selfie"}
             </button>

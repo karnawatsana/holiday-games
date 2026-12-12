@@ -15,9 +15,10 @@ export function Avatar({
 }) {
   const initials = name
     .split(/\s+/)
+    .map((w) => w.replace(/[^\p{L}]/gu, ""))
     .filter(Boolean)
     .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
+    .map((w) => w[0].toUpperCase())
     .join("");
   return (
     <span

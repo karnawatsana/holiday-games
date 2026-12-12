@@ -25,7 +25,7 @@ export async function addPracticePlayers() {
   const teams = await activeTeams();
   const now = new Date().toISOString();
   await db.from("players").insert(
-    NAMES.map((n, i) => ({ name: `${n} (practice)`, team_id: teams[i % teams.length].id, is_captain: i < teams.length, is_fake: true, joined_at: now })),
+    NAMES.map((n, i) => ({ name: `Practice ${n}`, team_id: teams[i % teams.length].id, is_captain: i < teams.length, is_fake: true, joined_at: now })),
   );
 }
 

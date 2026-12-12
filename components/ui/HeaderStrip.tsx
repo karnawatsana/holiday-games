@@ -6,11 +6,11 @@ export function HeaderStrip() {
   const blocks = [EVENT.name, EVENT.dateLabel, `At the ${EVENT.venue}`];
   return (
     <nav aria-label="Event details" className="border-b border-cream/40">
-      <ul className="label mx-auto grid max-w-3xl grid-cols-3 text-sm leading-tight">
+      <ul className="label mx-auto grid max-w-3xl grid-cols-1 text-sm leading-tight sm:grid-cols-3">
         {blocks.map((b, i) => (
           <li
             key={b}
-            className={`flex min-h-14 items-center justify-center px-3 py-2 text-center ${i > 0 ? "border-l border-cream/50" : ""}`}
+            className={`flex min-h-12 items-center justify-center px-3 py-1 text-center ${i > 0 ? "border-t border-cream/40 sm:border-l sm:border-t-0" : ""}`}
           >
             {b}
           </li>
