@@ -1,5 +1,6 @@
 import "server-only";
 import { votePublic } from "./vote";
+import { lettersFilled } from "@/lib/finale";
 import { admin } from "@/lib/supabase/admin";
 import { activeTeams, loadStandings } from "./results";
 import type { BoardState } from "@/lib/types";
@@ -51,7 +52,7 @@ export async function loadBoard(): Promise<BoardState> {
           name: t.name,
           color: t.color,
           solved: (prog ?? []).filter((p) => p.team_id === t.id && p.solved_at).length,
-          letters: (f?.letters ?? "").length,
+          letters: lettersFilled(f?.letters ?? ""),
           finished: !!f?.finished_at,
           rank: (f?.finish_rank as number | null) ?? null,
         };

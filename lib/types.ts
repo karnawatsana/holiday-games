@@ -141,3 +141,54 @@ export type HostVoteState = {
   tally: VoteTally;
   complete: boolean;
 };
+
+// ---- Finale: Clue Chase ---------------------------------------------------
+export type FinaleStatus = "idle" | "running" | "paused" | "done";
+export type FinaleRiddlePhone = {
+  id: string;
+  n: number;
+  /** Hidden until the finale starts. */
+  text: string | null;
+  state: "locked" | "open" | "hint" | "solved";
+  /** Only once the hint is available to this team. */
+  hint: string | null;
+  /** Server time (ms) when a cooldown after misses ends. */
+  lockedUntil: number | null;
+};
+/** Everything a phone may know. Never contains answers, aliases, letters or the final word. */
+export type FinalePhone = {
+  serverNow: number;
+  status: FinaleStatus;
+  teamId: string | null;
+  riddles: FinaleRiddlePhone[];
+  /** One character per riddle: A to Z, or "." for an empty slot. */
+  letters: string;
+  slots: number;
+  clue: string | null;
+  final: { lockedUntil: number | null; finishedAt: number | null; rank: number | null };
+};
+
+export type HostFinaleCell = { riddleId: string; solvedAt: number | null; hintReleased: boolean; hintOpen: boolean; misses: number };
+export type HostFinale = {
+  serverNow: number;
+  gameId: string | null;
+  status: FinaleStatus;
+  startedAt: number | null;
+  elapsedMs: number;
+  autoHintMinutes: number | null;
+  clueReleased: boolean;
+  word: string;
+  riddles: { id: string; position: number; text: string; answers: string[]; hint: string; letter: string }[];
+  teams: {
+    id: string;
+    name: string;
+    color: import("./config").TeamColorKey;
+    letters: string;
+    finishedAt: number | null;
+    finishRank: number | null;
+    lockedUntil: number | null;
+    cells: HostFinaleCell[];
+  }[];
+  order: string[];
+  confirmed: boolean;
+};

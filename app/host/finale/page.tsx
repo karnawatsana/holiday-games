@@ -1,9 +1,11 @@
-// Placeholder. Built in a later step.
+import { Title } from "@/components/ui/Title";
+import { FinaleConsole } from "@/components/host/FinaleConsole";
+
 export default function Page() {
   return (
-    <div className="flex flex-col gap-3 py-6">
-      <h1 className="display text-4xl">Finale</h1>
-      <p className="text-xl">The Clue Chase host grid arrives in step 8.</p>
+    <div className="flex flex-col gap-5">
+      <Title before="The" accent="finale" as="h1" className="text-4xl" />
+      <FinaleConsole />
     </div>
   );
 }
