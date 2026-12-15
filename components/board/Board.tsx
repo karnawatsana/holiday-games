@@ -84,7 +84,7 @@ function Before({ data }: { data: Data }) {
       <section className="grid flex-1 grid-cols-2 items-center gap-[3em] px-[2em]">
         <div className="flex flex-col gap-[1em]">
           <h1 className="display text-[6.4em] leading-[0.9]">
-            <span className="label block text-[0.35em] tracking-[0.2em]">The</span>
+            <span className="label strip block text-[0.35em] tracking-[0.2em]">The</span>
             Family
             <br />
             <em className="text-mustard">Holiday</em>

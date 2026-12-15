@@ -12,7 +12,7 @@ export default function Splash() {
 
       <section className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-6 pt-8 text-center">
         <h1 className="display text-[3.25rem] leading-[0.92] sm:text-7xl">
-          <span className="label block text-2xl tracking-[0.2em] sm:text-3xl">The</span>
+          <span className="label strip block text-2xl tracking-[0.2em] sm:text-3xl">The</span>
           Family
           <br />
           <em className="text-mustard">Holiday</em>

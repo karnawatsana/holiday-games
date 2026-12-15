@@ -59,7 +59,7 @@ export function HostShell({ children }: { children: React.ReactNode }) {
                     <Link
                       href={t.href}
                       aria-current={on ? "page" : undefined}
-                      className={`label flex min-h-12 items-center justify-center px-0 text-sm !normal-case !tracking-normal ${on ? "border-b-4 border-mustard text-mustard" : "border-b-4 border-transparent"}`}
+                      className={`label flex min-h-12 items-center justify-center px-0 text-base ${on ? "border-b-4 border-mustard text-mustard" : "border-b-4 border-transparent"}`}
                     >
                       {t.label}
                     </Link>

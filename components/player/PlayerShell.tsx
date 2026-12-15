@@ -62,7 +62,7 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href={t.href}
                     aria-current={on ? "page" : undefined}
-                    className={`label flex min-h-14 items-center justify-center text-sm ${
+                    className={`label flex min-h-14 items-center justify-center text-base ${
                       on ? "border-t-4 border-mustard text-mustard" : "border-t-4 border-transparent"
                     }`}
                   >

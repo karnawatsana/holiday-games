@@ -25,20 +25,33 @@
   --font-label: var(--font-outfit), "Figtree", system-ui, sans-serif;
 }
 
-/* Nothing smaller than 18 px, anywhere: the small sizes are lifted to the body size. */
+/* Phone type scale (iPhone 15 to 18 are 393 to 440 pt wide). Root is the normal
+   16 px. Body and buttons are 18 px; only small captions drop to 16 px. */
 @theme {
-  --text-xs: 1.125rem;
-  --text-xs--line-height: 1.45;
-  --text-sm: 1.125rem;
-  --text-sm--line-height: 1.45;
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.4;
   --text-base: 1.125rem;
-  --text-base--line-height: 1.5;
+  --text-base--line-height: 1.45;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.05;
+  --text-5xl: 2.75rem;
+  --text-5xl--line-height: 1;
 }
 
 html {
   background: var(--cranberry);
   color: var(--cream);
-  font-size: 18px; /* body text never below 18px */
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -46,9 +59,10 @@ body {
   background: var(--cranberry);
   color: var(--cream);
   font-family: var(--font-label);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.125rem;
+  line-height: 1.45;
   min-height: 100dvh;
+  overflow-x: hidden;
 }
 
 /* Heavy, high-contrast serif, all caps, one italic accent word. */
@@ -65,12 +79,15 @@ body {
   font-weight: 800;
 }
 
-/* Small caps strip and labels. */
+/* Labels, buttons and tabs: clean sentence case. */
 .label {
   font-family: var(--font-label);
   font-weight: 600;
+}
+/* Only the invite-style strip at the top stays in capitals. */
+.strip {
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 /* Tap targets at least 48px. */
