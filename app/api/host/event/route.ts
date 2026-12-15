@@ -47,8 +47,6 @@ export async function POST(req: Request) {
       await wipeRehearsal();
       await db.from("votes").delete().not("round_id", "is", null);
       await db.from("vote_rounds").delete().not("id", "is", null);
-      await db.from("riddle_progress").delete().not("team_id", "is", null);
-      await db.from("finale_teams").delete().not("team_id", "is", null);
       await db.from("results").delete().not("id", "is", null);
       await db.from("announcements").delete().not("id", "is", null);
       await db.from("audit_log").delete().gt("id", 0);
@@ -56,13 +54,12 @@ export async function POST(req: Request) {
       await Promise.all(
         (games ?? []).map((g) => {
           const c = { ...(g.config ?? {}) } as Record<string, unknown>;
-          for (const k of ["rehearsal", "voteRound", "rankMode", "finalePausedAt"]) delete c[k];
+          for (const k of ["rehearsal", "voteRound", "rankMode"]) delete c[k];
           return db.from("games").update({ status: "upcoming", show_to_players: false, config: c }).eq("id", g.id);
         }),
       );
       await db.from("event").update({
         phase: "before", current_game_id: null, timer_ends_at: null, timer_paused_ms: null,
-        finale_status: "idle", finale_started_at: null, final_clue_released: false, hint_auto_minutes: null,
         teams_revealed: false,
       }).eq("id", 1);
       if (a.signOut === true) await db.from("players").update({ device_token_hash: null, joined_at: null }).eq("is_fake", false);

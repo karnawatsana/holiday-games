@@ -11,10 +11,9 @@ import { Garland } from "@/components/svg/Garland";
 import { Figures } from "@/components/svg/Figures";
 import { Countdown } from "@/components/Countdown";
 import { VoteBoard } from "./VoteBoard";
-import { FinaleProgress } from "./FinaleProgress";
 
 type Data = BoardState & { skew: number };
-const TABLES = ["event", "results", "games", "teams", "announcements", "riddle_progress", "finale_teams", "players"];
+const TABLES = ["event", "results", "games", "teams", "announcements", "players"];
 
 async function fetchBoard(): Promise<Data> {
   const res = await fetch("/api/board", { cache: "no-store" });
@@ -129,7 +128,6 @@ function Live({ data }: { data: Data }) {
               <h1 className="display text-[3.6em] leading-[0.95]">{data.nextGame ?? (data.gamesLeft > 0 ? "Get ready for the next game" : "That is all, folks")}</h1>
             </>
           )}
-          {data.finale && <FinaleProgress finale={data.finale} />}
           <div className="mt-auto flex items-center gap-[1em]">
             <div className={data.vote ? "w-[5em]" : "w-[7em]"}>{url && <QrCode url={url} />}</div>
             <p className="label text-[1em]">Late? Scan to join.</p>

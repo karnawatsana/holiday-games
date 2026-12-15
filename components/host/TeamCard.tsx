@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { TEAM_COLORS, TEAM_COLOR_KEYS } from "@/lib/config";
 import { act } from "@/lib/client/hostApi";
 import type { HostPlayer, HostTeam } from "@/lib/types";
 import { useHost } from "./HostShell";
@@ -19,7 +18,7 @@ export function TeamCard({
   onOpen: (id: string) => void;
 }) {
   const { data } = useHost();
-  const { run, busy, error } = useRun();
+  const { run, error } = useRun();
   const [name, setName] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const locked = data.event.teamsLocked;
@@ -65,22 +64,6 @@ export function TeamCard({
           <div className="flex items-center justify-between px-2">
             <h2 className="display text-2xl">Unassigned</h2>
             <span className="label text-xs">{players.length}</span>
-          </div>
-        )}
-
-        {team && (
-          <div className="mt-2 flex gap-2 px-1" role="group" aria-label="Team color">
-            {TEAM_COLOR_KEYS.map((c) => (
-              <button
-                key={c}
-                disabled={busy || locked}
-                aria-label={TEAM_COLORS[c].name}
-                aria-pressed={team.color === c}
-                onClick={() => run(() => act({ type: "setTeamColor", id: team.id, color: c }))}
-                className={`h-12 w-12 rounded-full disabled:opacity-50 ${team.color === c ? "ring-4 ring-navy" : "ring-2 ring-navy/30"}`}
-                style={{ background: `var(--${c})` }}
-              />
-            ))}
           </div>
         )}
 

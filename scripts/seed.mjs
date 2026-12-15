@@ -1,4 +1,4 @@
-// Seeds teams, games and riddles. Safe to re-run: it only fills EMPTY tables.
+// Seeds teams and games. Safe to re-run: it only fills EMPTY tables.
 // Run:  npm run seed
 import { createClient } from "@supabase/supabase-js";
 
@@ -23,10 +23,11 @@ if (await empty("teams")) {
   must(await db.from("teams").insert([
     { position: 1, name: "Blue Bells", color: "sky" },
     { position: 2, name: "Golden Stars", color: "mustard" },
-    { position: 3, name: "Pink Candy", color: "pink" },
-    { position: 4, name: "Pine Tops", color: "pine" },
+    { position: 3, name: "Pine Tops", color: "pine" },
   ]), "teams");
-  console.log("seeded 4 teams");
+  // Three teams: yellow, blue and green. Locked from the start.
+  must(await db.from("event").update({ team_count: 3, active_colors: ["sky", "mustard", "pine"], teams_locked: true }).eq("id", 1), "event");
+  console.log("seeded 3 teams");
 }
 
 const time = (key, label) => ({ key, label, type: "seconds" });
@@ -59,24 +60,12 @@ if (await empty("games")) {
     { position: 7, name: "Naughty or Nice Shots", scoring_type: "vote",
       rules: "Each team takes a turn drinking. One cup has lemon juice. Other teams guess who got it.",
       prepare: "Watch the drinking team closely.", config: {} },
-    { position: 8, name: "Clue Chase", scoring_type: "finish_order", multiplier: 2, is_finale: true,
-      rules: "Solve six riddles, find the props, collect the letters and unscramble the word. Double points.",
-      prepare: "Stay with your team.", config: {} },
+    { position: 8, name: "Head, Shoulders, Knees and Cups", scoring_type: "finish_order", multiplier: 2, is_finale: true,
+      rules: "Follow the caller: touch your head, shoulders and knees. When you hear \"cups\", grab a cup as fast as you can. The first team to finish wins. Double points.",
+      prepare: "Stand around the table with your team.", config: {} },
   ]).map((g) => ({ multiplier: 1, is_finale: false, ...g }));
   must(await db.from("games").insert(games), "games");
   console.log("seeded 8 games");
 }
 
-if (await empty("riddles")) {
-  const R = [
-    ["Shepherds know my shape and dentists dread my taste. Two of you held me by a ribbon and lowered me into a glass cell.", ["candy cane","candycane","cane","mini candy cane"], "I am red and white and I hang from a ribbon.", "T"],
-    ["I have no wheels, yet I am always on a roll. I shrink as you pass me around, and I once made a snowman out of your teammate.", ["toilet paper","toilet roll","toilet paper roll"], "Look for something white and cylindrical.", "I"],
-    ["Unscramble RENTONAM, then find the one you placed on the floor while balancing like a flamingo.", ["ornament","bauble","christmas ornament"], "It hangs on a tree.", "N"],
-    ["Shift every letter back three places in the alphabet: OHPRQ", ["lemon"], "It is yellow and sour.", "S"],
-    ["Tonight I take away your sight but never make you sleep. Your teammates become your eyes while you stomp around.", ["sleep mask","eye mask","sleeping mask"], "You wore it over your eyes.", "E"],
-    ["Split me in two and you get a wetland and a flowering plant. Your team hauled me around in cups worn like gloves.", ["marshmallow","marshmallows"], "It is soft, white and sweet.", "L"],
-  ];
-  must(await db.from("riddles").insert(R.map(([text, answers, hint, letter], i) => ({ position: i + 1, text, answers, hint, letter }))), "riddles");
-  console.log("seeded 6 riddles");
-}
 console.log("seed done");

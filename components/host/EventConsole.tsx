@@ -94,7 +94,7 @@ export function EventConsole() {
 
       <Card title="Reset the event">
         <p className="text-lg">
-          Clears every score, vote, finale answer, banner and practice player, and puts all games back to waiting. Your roster, teams and riddles stay.
+          Clears every score, vote, banner and practice player, and puts all games back to waiting. Your roster, teams and riddles stay.
           This cannot be undone, so export first.
         </p>
         <div className="mt-3 flex flex-col gap-3">

@@ -14,15 +14,14 @@ Built with Next.js (App Router, TypeScript), Tailwind, and Supabase (Postgres, R
 | --- | --- | --- |
 | `/` and `/join` | players | Splash and join (name with autocomplete, required live selfie) |
 | `/team` | players | Team, teammates, points and rank |
-| `/play` | players | The live game card, timer, the Naughty or Nice vote, the Clue Chase finale |
+| `/play` | players | The live game card, timer, the Naughty or Nice vote |
 | `/scoreboard` | players | Live ranking, tap a team for its game-by-game points |
 | `/profile` | players | Change name, retake selfie |
 | `/host` | host | Overview: run a game, timer, announcements, QR code, event settings, live view |
 | `/host/roster` | host | People and teams |
 | `/host/games` | host | Games, results entry, the vote |
-| `/host/finale` | host | Clue Chase controls and the team-by-riddle grid |
 | `/host/event` | host | Finish the event, rehearsal, export, reset |
-| `/board` | TV | Scoreboard, current game, timer, QR code, banners, finale progress, podium |
+| `/board` | TV | Scoreboard, current game, timer, QR code, banners, podium |
 
 ## Run it on your computer
 
@@ -70,14 +69,13 @@ Set `HOST_PIN` in `.env.local` (and in Vercel for the live site). To change it l
 npm run seed
 ```
 
-This adds 4 teams, the 8 games (7 games plus the finale) with their scoring rules, and the 6 riddles. It only fills tables that are empty, so it is safe to run again. Everything it adds can be edited in the host console, with no code changes.
+This adds 3 teams (yellow, blue and green, locked), and the 8 games (7 games plus the finale, Head, Shoulders, Knees and Cups) with their rules. It only fills tables that are empty, so it is safe to run again. Everything it adds can be edited in the host console, with no code changes.
 
 ## Change the event details
 
 Edit `lib/config.ts`:
 
 - `EVENT.dateLabel` (currently "19th December"), `EVENT.name`, `EVENT.venue`.
-- `FINALE_CLUE`, the clue shown when a team fills its word board.
 - The team colours, which match the palette in `app/globals.css`.
 
 The invite image can be saved as `public/invite.png`. The app draws its own artwork, so this is optional.
@@ -93,12 +91,12 @@ After every change to an environment variable, redeploy.
 
 ## How the day works
 
-1. **Before the day:** add the roster in `/host/roster` (paste names, one per line) and place people on teams. Switch to 3 teams in the Overview settings if you need to.
+1. **Before the day:** add the roster in `/host/roster` (paste names, one per line) and place people on teams.
 2. **On the day:** show the QR code (Overview, or the big screen). People type their name, take a selfie and see their team. Someone not on the roster joins as Unassigned and you place them from the roster.
 3. **Hide teams:** switch on "Hide teams until I reveal them" to build suspense, then tap Reveal.
 4. **Each game:** in Overview, pick the game, tap Start game, and start the timer if it has one. Phones and the big screen switch to the game card. Afterwards, enter results in Games. Points appear once every team has a result.
 5. **Naughty or Nice Shots:** Games, then Run the vote. Choose the lemon drinker, open voting, close it, then reveal.
-6. **Clue Chase:** Finale tab, then Start. Release hints as you like, then confirm the finish order to award the double points.
+6. **The finale:** run it like any other game. Games, Enter results, then put the teams in finishing order. It counts double.
 7. **The end:** Event tab, then Finish the event. Phones and the big screen show the podium.
 
 ### Scoring
@@ -111,11 +109,10 @@ Event tab, then Rehearsal. **Add 14 practice players** spreads made-up people ov
 
 ### Export and reset
 
-Event tab. Download results, the scoreboard and the people list as CSV, or everything as JSON. **Reset the event** (type RESET) clears all scores, votes, finale progress and banners and returns every game to waiting. The roster, teams and riddles stay. Export first: it cannot be undone.
+Event tab. Download results, the scoreboard and the people list as CSV, or everything as JSON. **Reset the event** (type RESET) clears all scores, votes and banners and returns every game to waiting. The roster and teams stay. Export first: it cannot be undone.
 
 ## What stays secret
 
-- Riddle answers, accepted aliases, the letters on the props and the final word live in a table phones cannot read. Answers are checked on the server, and a reply says only right or wrong.
 - The lemon drinker is not sent to any phone or the big screen until you reveal it.
 - With "Hide teams" on, the server withholds team information from phones.
 - Host actions need a signed session created with the PIN. Players can change only their own name and selfie.
@@ -127,27 +124,15 @@ Event tab. Download results, the scoreboard and the people list as CSV, or every
 - **The QR code shows the wrong address:** set `NEXT_PUBLIC_SITE_URL` and redeploy.
 - **Someone is on the wrong phone or cannot get back in:** Roster, tap the person, then "sign in on another phone".
 
-## Test it with six phones
-
-`scripts/six-phones.cjs` opens six browser windows as phones, plus a host and a big screen. They join, play games, vote, solve the finale and finish on the podium, and it prints how long each host change took to reach every screen. Run it on the deployed site a few days before, on an event with no scores yet:
-
-```bash
-npm i -D playwright
-npx playwright install chromium
-BASE_URL=https://your-site.vercel.app HOST_PIN=1234 node scripts/six-phones.cjs
-```
-
-It refuses to run if the event already has scores, and it resets the event and removes its six test people when it ends. On a good connection, host changes should reach every screen within about 2 seconds. If the numbers are nearer 5 seconds, live updates are falling back to checking every 5 seconds, which still works.
-
 ## For developers
 
 ```bash
-npm test          # scoring, vote and finale rules, checked against hand calculations
+npm test          # scoring and vote rules, checked against hand calculations
 npm run lint
 npm run build
 ```
 
-- `lib/scoring.ts`, `lib/voteScore.ts`, `lib/finale.ts`: the rules, as plain functions with tests next to them.
+- `lib/scoring.ts`, `lib/voteScore.ts`: the rules, as plain functions with tests next to them.
 - `lib/server/*`: everything that touches the database. Phones never write directly. Every change goes through an API route that uses the secret key.
 - `app/api/host/*`: host routes. Each checks the signed session.
 - `supabase/schema.sql`: the database.

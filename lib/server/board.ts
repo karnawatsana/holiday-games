@@ -1,6 +1,5 @@
 import "server-only";
 import { votePublic } from "./vote";
-import { lettersFilled } from "@/lib/finale";
 import { admin } from "@/lib/supabase/admin";
 import { activeTeams, loadStandings } from "./results";
 import type { BoardState } from "@/lib/types";
@@ -34,32 +33,6 @@ export async function loadBoard(): Promise<BoardState> {
       ? { endsAt: ev.timer_ends_at ? new Date(ev.timer_ends_at).getTime() : null, pausedMs: (ev.timer_paused_ms as number | null) ?? null }
       : null;
 
-  let finale: BoardState["finale"] = null;
-  const showFinale = ev?.finale_status && ev.finale_status !== "idle";
-  if (showFinale || current?.is_finale) {
-    const [{ count }, { data: prog }, { data: ft }] = await Promise.all([
-      db.from("riddles").select("*", { count: "exact", head: true }),
-      db.from("riddle_progress").select("team_id,solved_at"),
-      db.from("finale_teams").select("team_id,letters,finished_at,finish_rank"),
-    ]);
-    finale = {
-      status: (ev?.finale_status ?? "idle") as NonNullable<BoardState["finale"]>["status"],
-      riddleCount: count ?? 6,
-      teams: teams.map((t) => {
-        const f = (ft ?? []).find((x) => x.team_id === t.id);
-        return {
-          id: t.id,
-          name: t.name,
-          color: t.color,
-          solved: (prog ?? []).filter((p) => p.team_id === t.id && p.solved_at).length,
-          letters: lettersFilled(f?.letters ?? ""),
-          finished: !!f?.finished_at,
-          rank: (f?.finish_rank as number | null) ?? null,
-        };
-      }),
-    };
-  }
-
   return {
     serverNow: now,
     phase: (ev?.phase ?? "before") as BoardState["phase"],
@@ -73,6 +46,5 @@ export async function loadBoard(): Promise<BoardState> {
     timer,
     announcement: fresh ? { id: latest.id, message: latest.message } : null,
     standings,
-    finale,
   };
 }

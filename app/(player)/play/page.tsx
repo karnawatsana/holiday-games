@@ -1,7 +1,6 @@
 "use client";
 import { Card } from "@/components/ui/Card";
 import { Countdown } from "@/components/Countdown";
-import { FinalePanel } from "@/components/player/FinalePanel";
 import { VotePanel } from "@/components/player/VotePanel";
 import { Mug } from "@/components/svg/Mug";
 import { api } from "@/lib/client/api";
@@ -31,7 +30,6 @@ export default function Page() {
               </div>
             )}
             {g.isVote && <VotePanel />}
-            {g.isFinale && <FinalePanel />}
             {g.rules && (
               <section>
                 <h2 className="label text-sm">The rules</h2>

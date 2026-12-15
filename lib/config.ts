@@ -19,5 +19,3 @@ export const TEAM_COLORS = {
 export type TeamColorKey = keyof typeof TEAM_COLORS;
 export const TEAM_COLOR_KEYS = Object.keys(TEAM_COLORS) as TeamColorKey[];
 
-// Clue Chase. The final clue appears once a team has filled every letter slot.
-export const FINALE_CLUE = "Shiny strands that hang on the tree.";

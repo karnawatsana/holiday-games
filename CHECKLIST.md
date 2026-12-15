@@ -4,10 +4,9 @@
 
 ## A week before
 - [ ] Deployed on Vercel. Open `/join` on your own phone and take a selfie.
-- [ ] Roster loaded and everyone on a team (`/host/roster`). Teams of 3 to 5.
-- [ ] Team names and colours set. Decide: 4 teams or 3.
+- [ ] Roster loaded and everyone on one of the three teams (`/host/roster`).
+- [ ] Team names set (yellow, blue and green are fixed).
 - [ ] Game rules and timers read through (`/host/games`).
-- [ ] Riddles, hints and prop letters checked (`/host/finale`). Letter cards made in team colours.
 - [ ] Full rehearsal done (Event tab: add practice players, run every game, finish on the podium). Then **Wipe rehearsal**.
 - [ ] Export once as a test. Confirm the downloads open.
 
@@ -23,7 +22,7 @@
 - [ ] Test the banner: Announce, send "Welcome", see it on the TV.
 - [ ] Check wifi or mobile data at the villa. Guests can use mobile data.
 - [ ] Print or hold up the join link as a backup.
-- [ ] Props, letter cards, cups, lemon juice, timers and prizes ready.
+- [ ] Props, cups, lemon juice, timers and prizes ready.
 
 ## As people arrive
 - [ ] Everyone scans the QR code, types their name and takes a selfie.
@@ -40,14 +39,12 @@
 ## Naughty or Nice Shots
 - [ ] Games, Run the vote.
 - [ ] Each team in turn: tap the lemon drinker (secret), **Open voting**, **Close voting**, **Reveal**.
-- [ ] After the fourth team, the points join the scoreboard on their own.
+- [ ] After the third team, the points join the scoreboard on their own.
 
-## Clue Chase finale
-- [ ] Props hidden with their letter cards.
-- [ ] Finale tab, **Start the finale**.
-- [ ] Release hints as needed (a team's box, or "Hint all"). Or switch on automatic hints.
-- [ ] Watch the grid. Release the final clue if a team is stuck.
-- [ ] When all have finished: check the finish order, then **Confirm finish order**.
+## The finale: Head, Shoulders, Knees and Cups
+- [ ] Cups and a table for each team ready.
+- [ ] Overview, **Start game** on the finale.
+- [ ] When it ends, **Finish game**, then Games, Enter results, and put the teams in finishing order. It counts double.
 
 ## The ending
 - [ ] Event tab, **Finish the event**. Check the podium on the TV and phones.

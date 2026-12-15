@@ -8,8 +8,8 @@ create extension if not exists pgcrypto;
 create table event (
   id int primary key default 1 check (id = 1),
   name text not null default 'The Family Holiday Games',
-  team_count int not null default 4 check (team_count in (3, 4)),
-  active_colors text[] not null default '{sky,mustard,pink,pine}',
+  team_count int not null default 3 check (team_count in (3, 4)),
+  active_colors text[] not null default '{sky,mustard,pine}',
   hide_teams boolean not null default false,
   teams_revealed boolean not null default false,
   teams_locked boolean not null default false,

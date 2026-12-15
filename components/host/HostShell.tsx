@@ -16,7 +16,6 @@ const TABS = [
   { href: "/host", label: "Home" },
   { href: "/host/roster", label: "People" },
   { href: "/host/games", label: "Games" },
-  { href: "/host/finale", label: "Finale" },
   { href: "/host/event", label: "Event" },
 ];
 const TABLES = ["players", "teams", "event"];

@@ -13,7 +13,7 @@ const csv = (rows: unknown[][]) => rows.map((r) => r.map(cell).join(",")).join("
 
 export async function buildExport(kind: string) {
   const db = admin();
-  const [standings, teams, { data: players }, { data: games }, { data: results }, { data: rounds }, { data: votes }, { data: ft }, { data: prog }] = await Promise.all([
+  const [standings, teams, { data: players }, { data: games }, { data: results }, { data: rounds }, { data: votes }] = await Promise.all([
     loadStandings(),
     activeTeams(),
     db.from("players").select("*").eq("is_fake", false).order("name"),
@@ -21,8 +21,6 @@ export async function buildExport(kind: string) {
     db.from("results").select("*"),
     db.from("vote_rounds").select("*"),
     db.from("votes").select("*"),
-    db.from("finale_teams").select("*"),
-    db.from("riddle_progress").select("*"),
   ]);
   const teamName = (id: string | null) => teams.find((t) => t.id === id)?.name ?? "Unassigned";
   const playerName = (id: string | null) => (players ?? []).find((p) => p.id === id)?.name ?? "";
@@ -59,12 +57,6 @@ export async function buildExport(kind: string) {
       lemon: r.status === "revealed" ? playerName(r.lemon_player_id) : null,
       status: r.status,
       guesses: (votes ?? []).filter((v) => v.round_id === r.id).map((v) => ({ team: teamName(v.guessing_team_id), chose: playerName(v.chosen_player_id) })),
-    })),
-    finale: teams.map((t) => ({
-      team: t.name,
-      riddlesSolved: (prog ?? []).filter((p) => p.team_id === t.id && p.solved_at).length,
-      finishedAt: (ft ?? []).find((f) => f.team_id === t.id)?.finished_at ?? null,
-      finishRank: (ft ?? []).find((f) => f.team_id === t.id)?.finish_rank ?? null,
     })),
   };
   return { body: JSON.stringify(json, null, 2), type: "application/json", ext: "json" };
