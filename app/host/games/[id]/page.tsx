@@ -166,7 +166,7 @@ export default function ResultsPage() {
                     return x;
                   });
                 }}
-                className="flex items-center gap-3 rounded-[20px] bg-cream p-3 text-navy"
+                className="flex items-center gap-3 rounded-[24px] bg-cream p-3 text-navy lift"
               >
                 <span className="display w-8 text-center text-3xl">{i + 1}</span>
                 <span className="h-6 w-6 rounded-full ring-2 ring-navy" style={{ background: `var(--${t.color})` }} />
@@ -225,7 +225,7 @@ export default function ResultsPage() {
         </ul>
       )}
 
-      <details className="rounded-[20px] border-2 border-cream/60 p-4">
+      <details className="glass rounded-[24px] p-4">
         <summary className="label min-h-12 cursor-pointer py-3 text-base">Change points by hand</summary>
         <div className="rounded-[20px] bg-cream p-4 text-navy">
         <p className="text-base">Type points for a team to replace what the ranking gives it. Leave blank to use the ranking.</p>

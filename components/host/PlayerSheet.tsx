@@ -26,7 +26,7 @@ export function PlayerSheet({ id, onClose }: { id: string; onClose: () => void }
       <div
         role="dialog"
         aria-label={`Edit ${p.name}`}
-        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[20px] bg-cream p-5 text-navy sm:rounded-[20px]"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-cream p-5 text-navy sm:rounded-[24px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-4">

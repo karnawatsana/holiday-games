@@ -31,17 +31,17 @@ export function HostShell({ children }: { children: React.ReactNode }) {
 
   return (
     <HostCtx.Provider value={live as Ctx}>
-      <div className="mx-auto max-w-5xl px-4 pb-16">
+      <div className="mx-auto max-w-3xl px-4">
         <header className="pt-2">
           <Garland swags={8} className="h-9 w-full" />
-          <div className="flex items-center gap-3 pb-1">
-            <p className="label mr-auto text-sm">Host</p>
+          <div className="flex items-center gap-2 py-2">
+            <p className="label mr-auto text-lg">Host</p>
             {live.reconnecting && <span role="status" className="label rounded-full bg-cream px-3 py-1 text-xs text-cranberry">Reconnecting…</span>}
-            <a href="/board" target="_blank" rel="noreferrer" className="label inline-flex min-h-12 items-center px-1 text-sm underline underline-offset-4">
+            <a href="/board" target="_blank" rel="noreferrer" className="label glass inline-flex min-h-12 items-center rounded-full px-4 text-base">
               Big screen
             </a>
             <button
-              className="label min-h-12 px-1 text-sm underline underline-offset-4"
+              className="label glass min-h-12 rounded-full px-4 text-base"
               onClick={async () => {
                 await hostFetch("/api/host/login", { method: "DELETE" });
                 location.reload();
@@ -50,26 +50,26 @@ export function HostShell({ children }: { children: React.ReactNode }) {
               Log out
             </button>
           </div>
-          <nav aria-label="Host sections">
-            <ul className="grid grid-cols-5 border-b border-cream/40">
-              {TABS.map((t) => {
-                const on = t.href === "/host" ? path === "/host" : path.startsWith(t.href);
-                return (
-                  <li key={t.href}>
-                    <Link
-                      href={t.href}
-                      aria-current={on ? "page" : undefined}
-                      className={`label flex min-h-12 items-center justify-center px-0 text-base ${on ? "border-b-4 border-mustard text-mustard" : "border-b-4 border-transparent"}`}
-                    >
-                      {t.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
         </header>
-        <main className="pt-6">{children}</main>
+        <main className="pt-4 pb-28">{children}</main>
+        <nav aria-label="Host sections" className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <ul className="glass mx-auto flex max-w-xl gap-1 rounded-full p-1.5" style={{ background: "rgba(150, 17, 12, 0.94)" }}>
+            {TABS.map((t) => {
+              const on = t.href === "/host" ? path === "/host" : path.startsWith(t.href);
+              return (
+                <li key={t.href} className="flex-1">
+                  <Link
+                    href={t.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`label flex min-h-12 items-center justify-center rounded-full text-base ${on ? "bg-cream text-cranberry" : ""}`}
+                  >
+                    {t.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
     </HostCtx.Provider>
   );

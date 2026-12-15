@@ -41,7 +41,7 @@ export function TeamCard({
         const p = data.players.find((x) => x.id === id);
         if (!locked && p && p.teamId !== (team?.id ?? null)) run(() => act({ type: "movePlayer", id, teamId: team?.id ?? null }));
       }}
-      className={`overflow-hidden rounded-[20px] bg-cream text-navy ${over ? "ring-4 ring-mustard" : ""}`}
+      className={`overflow-hidden rounded-[24px] bg-cream text-navy lift ${over ? "ring-4 ring-mustard" : ""}`}
     >
       <div className="h-4" style={{ background: band }} />
       <div className="p-4">
