@@ -34,7 +34,7 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6 pt-4">
-      <h1 className="display text-4xl">
+      <h1 className="display-soft text-4xl">
         My <em className="text-mustard">profile</em>
       </h1>
 

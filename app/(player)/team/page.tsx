@@ -4,11 +4,10 @@ import Link from "next/link";
 import { usePlayerCtx } from "@/components/player/PlayerShell";
 import { Card } from "@/components/ui/Card";
 import { Avatar } from "@/components/ui/Avatar";
-import { Figures } from "@/components/svg/Figures";
+import { SnowGlobe } from "@/components/svg/SnowGlobe";
 import { Confetti } from "@/components/svg/Confetti";
 import { Star } from "@/components/svg/Stars";
 import { colorVar } from "@/lib/teamColor";
-import { TEAM_COLORS } from "@/lib/config";
 import { useStandings, ordinal } from "@/lib/client/useStandings";
 
 export default function TeamPage() {
@@ -75,8 +74,7 @@ export default function TeamPage() {
             aria-hidden="true"
           />
           <div>
-            <h1 className="display text-3xl leading-none">{t.name}</h1>
-            <p className="label mt-1 text-sm">{TEAM_COLORS[t.color].name}</p>
+            <h1 className="display-soft text-3xl leading-none">{t.name}</h1>
           </div>
         </div>
         {(() => {
@@ -117,12 +115,16 @@ export default function TeamPage() {
 
 function Waiting({ title, accent, text }: { title: string; accent: string; text: string }) {
   return (
-    <div className="flex flex-col items-center gap-6 pt-8 text-center">
-      <Figures which="right" className="w-3/4 max-w-xs" />
-      <h1 className="display text-5xl">
-        {title} <em className="text-mustard">{accent}</em>
+    <div className="flex flex-col items-center gap-5 pt-6 text-center">
+      <SnowGlobe className="w-3/5 max-w-[15rem]" />
+      <h1 className="display-soft text-4xl">
+        {title}{/^[!?.]/.test(accent) ? "" : " "}<em className="text-mustard">{accent}</em>
       </h1>
       <p className="max-w-xs text-xl">{text}</p>
+      <p role="status" className="glass label inline-flex min-h-12 items-center gap-3 rounded-full px-5 text-base">
+        <span className="bulb h-3 w-3 rounded-full bg-mustard" aria-hidden="true" />
+        Waiting for the host
+      </p>
     </div>
   );
 }

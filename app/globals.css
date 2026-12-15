@@ -56,9 +56,10 @@ html {
 }
 
 body {
-  background:
+  background-color: var(--cranberry);
+  background-image:
     radial-gradient(120% 60% at 50% -10%, rgba(254, 204, 85, 0.16), transparent 60%),
-    var(--cranberry);
+    linear-gradient(180deg, transparent 55%, rgba(40, 38, 75, 0.35) 100%);
   background-attachment: fixed;
   color: var(--cream);
   font-family: var(--font-label);
@@ -112,6 +113,23 @@ button, a.btn, input, select, textarea { min-height: 48px; }
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
 }
+@keyframes drift {
+  0% { transform: translateY(-8px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(78px); opacity: 0; }
+}
+.flake { animation: drift 6s linear infinite; }
+
+/* Softer headline for in-app screens: same serif, sentence case. */
+.display-soft {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+.display-soft em { font-style: italic; font-weight: 700; }
+
 .bulb { animation: twinkle 3.6s ease-in-out infinite; }
 .bulb:nth-child(3n) { animation-delay: -1.2s; }
 .bulb:nth-child(3n + 1) { animation-delay: -2.4s; }
@@ -146,7 +164,7 @@ button, a.btn, input, select, textarea { min-height: 48px; }
 .bar-fill { transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bulb, .steam, .shake { animation: none !important; }
+  .bulb, .steam, .shake, .flake { animation: none !important; }
   .confetti-piece { animation: none !important; display: none; }
   .bar-fill { transition: none !important; }
   * { scroll-behavior: auto !important; }

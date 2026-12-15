@@ -61,7 +61,7 @@ export default function JoinPage() {
       <form onSubmit={join} className="flex flex-1 flex-col gap-6 px-6 py-6">
         <div className="text-center">
           <p className="label text-sm">{EVENT.dateLabel} · {EVENT.venue}</p>
-          <h1 className="display mt-2 text-5xl">
+          <h1 className="display-soft mt-2 text-5xl">
             Join the <em className="text-mustard">Games</em>
           </h1>
         </div>
@@ -123,9 +123,12 @@ export default function JoinPage() {
         <button
           type="submit"
           disabled={busy || name.trim().length === 0 || !photo}
-          className="btn label mt-auto min-h-14 rounded-full bg-cream px-8 text-lg text-cranberry active:scale-95 disabled:opacity-50"
+          className="btn glass label relative mt-auto flex h-16 w-full items-center rounded-full p-1 text-lg active:scale-[0.98] disabled:opacity-50"
         >
-          {busy ? "Joining…" : "Join"}
+          <span className="lift flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cream text-cranberry" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </span>
+          <span className="flex-1 pr-14 text-center">{busy ? "Joining…" : "Join the games"}</span>
         </button>
         <p className="text-center text-base opacity-90">Not on the list? No problem. Type your name and the host will place you.</p>
       </form>

@@ -53,7 +53,7 @@ export default function Page() {
   return (
     <div className="flex flex-col items-center gap-6 pt-10 text-center">
       <Mug size={88} />
-      <h1 className="display text-4xl">Next up</h1>
+      <h1 className="display-soft text-4xl">Next up</h1>
       {data.phase === "finished" ? (
         <p className="max-w-xs text-xl">That is all, folks. Thank you for playing.</p>
       ) : data.nextGame ? (
