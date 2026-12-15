@@ -45,7 +45,7 @@ if (await empty("games")) {
       prepare: "Pick your two pairs.",
       config: {} },
     { position: 4, name: "Christmas Touchdown", scoring_type: "finish_order",
-      rules: "One teammate holds another by the legs while that person stretches out as far as they can, without moving their feet, and places the ornament on the floor. If they fall, they start again. The team that places the ornament farthest wins.",
+      rules: "Pair up. One teammate holds the other by the hands while that person leans out as far as they can, keeping their feet in place, and sets the ornament down on the floor. If they fall or move their feet, they start again. The team that places the ornament farthest wins.",
       prepare: "Pair up inside your team.",
       config: {} },
     { position: 5, name: "Cup Tree Sprint", scoring_type: "finish_order",
