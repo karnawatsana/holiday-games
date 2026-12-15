@@ -29,10 +29,10 @@ export const SCORING: Record<ScoringType, { label: string; summary: string; fiel
   },
   time_with_penalty: {
     label: "Lowest time + penalty per mistake",
-    summary: "Lowest total wins. Each mistake adds seconds.",
+    summary: "Lowest total wins.",
     fields: [
       { key: "time", label: "Time (seconds)", kind: "seconds" },
-      { key: "torn", label: "Mistakes (torn sections)", kind: "int", optional: true },
+      { key: "torn", label: "Torn sections", kind: "int", optional: true },
     ],
   },
   combined_time: {

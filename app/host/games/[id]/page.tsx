@@ -116,11 +116,11 @@ export default function ResultsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href="/host/games" className="label min-h-12 self-start text-sm underline underline-offset-4">← All games</Link>
+      <Link href="/host/games" className="label min-h-12 self-start text-base underline underline-offset-4">← All games</Link>
       <Title before="" accent={game.name} as="h1" className="text-4xl" />
       <p className="text-lg">
         {SCORING[game.scoringType].summary}
-        {game.scoringType === "time_with_penalty" && ` Each mistake adds ${game.config.penaltySeconds ?? 10} seconds.`}
+        {game.scoringType === "time_with_penalty" && ` Each torn section adds ${game.config.penaltySeconds ?? 10} seconds.`}
         {game.scoringType === "combined_time" && ` A miss counts as ${game.config.missSeconds ?? 60} seconds.`}
         {game.multiplier > 1 && ` Points count x${game.multiplier}.`}
       </p>
@@ -132,18 +132,20 @@ export default function ResultsPage() {
         </>
       )}
 
+      {game.scoringType !== "finish_order" && game.scoringType !== "vote" && (
       <div className="flex gap-3" role="group" aria-label="How to enter results">
         {(["values", "order"] as const).map((m) => (
           <button
             key={m}
             aria-pressed={d.mode === m}
             onClick={() => edit((x) => ({ ...x, mode: m }))}
-            className={`label min-h-12 flex-1 rounded-full border-2 border-cream px-4 text-sm ${d.mode === m ? "bg-cream text-cranberry" : ""}`}
+            className={`label min-h-12 flex-1 rounded-full border-2 border-cream px-4 text-base ${d.mode === m ? "bg-cream text-cranberry" : ""}`}
           >
             {m === "values" ? "Type results" : "Put in order"}
           </button>
         ))}
       </div>
+      )}
 
       {d.mode === "order" ? (
         <ol className="flex flex-col gap-3">
@@ -169,7 +171,7 @@ export default function ResultsPage() {
                 <span className="display w-8 text-center text-3xl">{i + 1}</span>
                 <span className="h-6 w-6 rounded-full ring-2 ring-navy" style={{ background: `var(--${t.color})` }} />
                 <span className="flex-1 text-xl">{t.name}</span>
-                <span className="label text-xs">{r.points != null ? `${r.points} pts` : ""}</span>
+                <span className="label text-xs">{r.points != null ? `${r.points} ${r.points === 1 ? "pt" : "pts"}` : ""}</span>
                 <button aria-label={`Move ${t.name} up`} disabled={i === 0} onClick={() => move(tid, -1)} className="min-h-12 min-w-12 text-2xl disabled:opacity-30">↑</button>
                 <button aria-label={`Move ${t.name} down`} disabled={i === d.order.length - 1} onClick={() => move(tid, 1)} className="min-h-12 min-w-12 text-2xl disabled:opacity-30">↓</button>
               </li>
@@ -188,7 +190,7 @@ export default function ResultsPage() {
                     <p className="label text-right text-xs">
                       {r.label ? `${r.label}` : "—"}
                       <br />
-                      {r.rank != null && <span className="text-sm">Place {r.rank} · {r.points} pts</span>}
+                      {r.rank != null && <span className="text-sm">Place {r.rank} · {r.points} {r.points === 1 ? "pt" : "pts"}</span>}
                     </p>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-3">
@@ -223,7 +225,9 @@ export default function ResultsPage() {
         </ul>
       )}
 
-      <Card title="Override points (optional)">
+      <details className="rounded-[20px] border-2 border-cream/60 p-4">
+        <summary className="label min-h-12 cursor-pointer py-3 text-base">Change points by hand</summary>
+        <div className="rounded-[20px] bg-cream p-4 text-navy">
         <p className="text-base">Type points for a team to replace what the ranking gives it. Leave blank to use the ranking.</p>
         <div className="mt-3 grid grid-cols-2 gap-3">
           {teams.map((t) => (
@@ -233,7 +237,8 @@ export default function ResultsPage() {
             </label>
           ))}
         </div>
-      </Card>
+      </div>
+      </details>
 
       <p className="text-lg" role="status">
         {missing > 0 ? `Waiting for ${missing} more ${missing === 1 ? "team" : "teams"} before points are given.` : "Every team has a result. Save to give out the points."}
