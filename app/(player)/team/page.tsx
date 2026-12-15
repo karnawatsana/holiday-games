@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePlayerCtx } from "@/components/player/PlayerShell";
 import { Card } from "@/components/ui/Card";
 import { Avatar } from "@/components/ui/Avatar";
@@ -53,7 +54,19 @@ export default function TeamPage() {
   return (
     <div className={`flex flex-col gap-5 ${reveal ? "reveal-pop" : ""}`}>
       {reveal && <Confetti burstKey={burst} count={60} />}
-      <p className="label text-center text-sm">{reveal ? "Your team is" : "You are on"}</p>
+      <Link href="/scoreboard" className="glass flex min-h-16 items-center gap-3 rounded-full py-2 pl-3 pr-4">
+        <span className="flex -space-x-2">
+          {t.members.slice(0, 4).map((m) => (
+            <Avatar key={m.id} name={m.name} src={m.photoUrl} color={t.color} size={40} />
+          ))}
+        </span>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="label block truncate text-base">{t.name}</span>
+          <span className="block text-sm opacity-90">{t.members.length} {t.members.length === 1 ? "player" : "players"}</span>
+        </span>
+        <span aria-hidden="true" className="text-2xl">›</span>
+      </Link>
+      <p className="label text-center text-base">{reveal ? "Your team is" : "You are on"}</p>
       <Card color={t.color}>
         <div className="flex items-center gap-3">
           <span

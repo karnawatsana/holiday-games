@@ -1,7 +1,7 @@
 import { HeaderStrip } from "@/components/ui/HeaderStrip";
 import { Figures } from "@/components/svg/Figures";
 import { StarField } from "@/components/svg/Stars";
-import { Button } from "@/components/ui/Button";
+import { SlideToJoin } from "@/components/ui/SlideToJoin";
 
 // Splash: the invite's title and its two people, wrapped in string lights.
 export default function Splash() {
@@ -19,7 +19,7 @@ export default function Splash() {
           <br />
           Games
         </h1>
-        <Button href="/join">Join the games</Button>
+        <SlideToJoin href="/join" label="Slide to join" />
       </section>
 
       <Figures className="relative z-0 mx-auto mt-auto w-full max-w-xl pt-4" />

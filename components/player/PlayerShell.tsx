@@ -46,15 +46,15 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         )}
-        <main className="flex-1 px-5 pb-28 pt-2">
+        <main className="flex-1 px-5 pb-32 pt-2">
           {finished && (path === "/team" || path === "/play") ? <PodiumScreen myTeamId={player.data?.team?.id ?? null} /> : children}
         </main>
         {player.data && !player.data.me.photoUrl && <SelfieGate onDone={player.setData} />}
         <nav
           aria-label="Main"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-cream/40 bg-cranberry pb-[env(safe-area-inset-bottom)]"
+          className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
-          <ul className="mx-auto flex max-w-xl">
+          <ul className="glass mx-auto flex max-w-xl gap-1 rounded-full p-1.5" style={{ background: "rgba(150, 17, 12, 0.94)" }}>
             {TABS.map((t) => {
               const on = path === t.href;
               return (
@@ -62,8 +62,8 @@ export function PlayerShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href={t.href}
                     aria-current={on ? "page" : undefined}
-                    className={`label flex min-h-14 items-center justify-center text-base ${
-                      on ? "border-t-4 border-mustard text-mustard" : "border-t-4 border-transparent"
+                    className={`label flex min-h-12 items-center justify-center rounded-full text-base ${
+                      on ? "bg-cream text-cranberry" : ""
                     }`}
                   >
                     {t.label}

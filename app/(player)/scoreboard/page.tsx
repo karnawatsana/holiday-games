@@ -33,7 +33,7 @@ export default function ScoreboardPage() {
           const isOpen = open === t.id;
           const mine = me?.team?.id === t.id;
           return (
-            <li key={t.id} className="rounded-[20px] border-2 border-transparent p-2" style={mine ? { borderColor: "var(--cream)" } : undefined}>
+            <li key={t.id} className="glass rounded-[24px] border-2 p-3" style={mine ? { borderColor: "var(--cream)" } : undefined}>
               <button
                 aria-expanded={isOpen}
                 aria-controls={`bd-${t.id}`}

@@ -14,7 +14,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`overflow-hidden rounded-[20px] bg-cream text-navy ${className}`}>
+    <section className={`overflow-hidden rounded-[24px] bg-cream text-navy lift ${className}`}>
       {color && <div className="h-4" style={{ background: colorVar(color) }} aria-hidden="true" />}
       <div className="p-5">
         {title && <h3 className="display mb-2 text-2xl">{title}</h3>}

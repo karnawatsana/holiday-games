@@ -28,7 +28,7 @@ export function Avatar({
         height: size,
         background: colorVar(color),
         color: onColor(color),
-        fontSize: Math.max(18, size * 0.38),
+        fontSize: Math.max(size < 48 ? 14 : 18, size * 0.38),
       }}
     >
       {src ? (
