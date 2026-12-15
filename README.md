@@ -13,10 +13,8 @@ Built with Next.js (App Router, TypeScript), Tailwind, and Supabase (Postgres, R
 | Address | Who | What |
 | --- | --- | --- |
 | `/` and `/join` | players | Splash and join (name with autocomplete, required live selfie) |
-| `/team` | players | Team, teammates, points and rank |
-| `/play` | players | The live game card, timer, the Naughty or Nice vote |
-| `/scoreboard` | players | Live ranking, tap a team for its game-by-game points |
-| `/profile` | players | Change name, retake selfie |
+| `/team` | players | One screen that updates by itself: the live game and timer (or the vote), your team and teammates, and the scoreboard. No tabs. `/play` and `/scoreboard` send people here. |
+| `/profile` | players | Change name, retake selfie (tap your photo at the top right) |
 | `/host` | host | Overview: run a game, timer, announcements, QR code, event settings, live view |
 | `/host/roster` | host | People and teams |
 | `/host/games` | host | Games, results entry, the vote |
