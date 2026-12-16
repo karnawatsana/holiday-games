@@ -107,6 +107,18 @@ On the host page, open The event, then Rehearsal. **Add 14 practice players** sp
 
 On the host page, open The event. Download results, the scoreboard and the people list as CSV, or everything as JSON. **Reset the event** (type RESET) clears all scores, votes and banners and returns every game to waiting. The roster and teams stay. Export first: it cannot be undone.
 
+## Test the whole day with six phones
+
+`scripts/rehearsal-test.cjs` plays all 8 games with real browsers: six phones join with a live selfie, a host and a big screen watch, and it ends on the podium. It includes a tie and the Naughty or Nice vote, checks every score against a hand calculation, and times how fast each host change reaches every screen. Run it from your own computer against the deployed site:
+
+```bash
+npm i -D playwright
+npx playwright install chromium
+BASE_URL=https://your-site.vercel.app HOST_PIN=your-pin node scripts/rehearsal-test.cjs
+```
+
+It takes about 5 minutes and prints PASS or FAIL for each check. It only runs on an event with no people and no scores, and it removes everything it made when it finishes (teams go back to how they were). Times of about 2 seconds or less after a save mean live updates work. Times near 5 seconds mean phones fell back to the 5-second refresh, which still works.
+
 ## What stays secret
 
 - The lemon drinker is not sent to any phone or the big screen until you reveal it.
