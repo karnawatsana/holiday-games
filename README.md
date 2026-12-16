@@ -15,10 +15,8 @@ Built with Next.js (App Router, TypeScript), Tailwind, and Supabase (Postgres, R
 | `/` and `/join` | players | Splash and join (name with autocomplete, required live selfie) |
 | `/team` | players | One screen that updates by itself: the live game and timer (or the vote), your team and teammates, and the scoreboard. No tabs. `/play` and `/scoreboard` send people here. |
 | `/profile` | players | Change name, retake selfie (tap your photo at the top right) |
-| `/host` | host | Overview: run a game, timer, announcements, QR code, event settings, live view |
-| `/host/roster` | host | People and teams |
-| `/host/games` | host | Games, results entry, the vote |
-| `/host/event` | host | Finish the event, rehearsal, export, reset |
+| `/host` | host | The whole console on one page. Tap a heading to open it: Run the game (timer, banner), Games and results, People and teams, Who is here, Join code, Settings, The event |
+| `/host/games/<id>` | host | Results entry for one game, or the Naughty or Nice vote (opens from Games and results) |
 | `/board` | TV | Scoreboard, current game, timer, QR code, banners, podium |
 
 ## Run it on your computer
@@ -90,12 +88,12 @@ After every change to an environment variable, redeploy.
 ## How the day works
 
 1. **Before the day:** add the roster in `/host/roster` (paste names, one per line) and place people on teams.
-2. **On the day:** show the QR code (Overview, or the big screen). People type their name, take a selfie and see their team. Someone not on the roster joins as Unassigned and you place them from the roster.
+2. **On the day:** show the QR code (Join code on the host page, or the big screen). People type their name, take a selfie and see their team. Someone not on the roster joins as Unassigned and you place them from the roster.
 3. **Hide teams:** switch on "Hide teams until I reveal them" to build suspense, then tap Reveal.
-4. **Each game:** in Overview, pick the game, tap Start game, and start the timer if it has one. Phones and the big screen switch to the game card. Afterwards, enter results in Games. Points appear once every team has a result.
+4. **Each game:** on the host page, under Run the game, pick the game, tap Start game, and start the timer if it has one. Phones and the big screen switch to the game card. Afterwards, enter results in Games. Points appear once every team has a result.
 5. **Naughty or Nice Shots:** Games, then Run the vote. Choose the lemon drinker, open voting, close it, then reveal.
 6. **The finale:** run it like any other game. Games, Enter results, then put the teams in finishing order. It counts double.
-7. **The end:** Event tab, then Finish the event. Phones and the big screen show the podium.
+7. **The end:** On the host page, open The event, then Finish the event. Phones and the big screen show the podium.
 
 ### Scoring
 
@@ -103,11 +101,11 @@ First place gets as many points as there are teams, down to 1 for last. The fina
 
 ### Rehearsal
 
-Event tab, then Rehearsal. **Add 14 practice players** spreads made-up people over your teams. **Add random results** fills every game that has no results yet. It never touches results you entered. **Wipe rehearsal** removes the practice people and the random results.
+On the host page, open The event, then Rehearsal. **Add 14 practice players** spreads made-up people over your teams. **Add random results** fills every game that has no results yet. It never touches results you entered. **Wipe rehearsal** removes the practice people and the random results.
 
 ### Export and reset
 
-Event tab. Download results, the scoreboard and the people list as CSV, or everything as JSON. **Reset the event** (type RESET) clears all scores, votes and banners and returns every game to waiting. The roster and teams stay. Export first: it cannot be undone.
+On the host page, open The event. Download results, the scoreboard and the people list as CSV, or everything as JSON. **Reset the event** (type RESET) clears all scores, votes and banners and returns every game to waiting. The roster and teams stay. Export first: it cannot be undone.
 
 ## What stays secret
 

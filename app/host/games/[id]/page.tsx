@@ -116,7 +116,7 @@ export default function ResultsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href="/host/games" className="label min-h-12 self-start text-base underline underline-offset-4">← All games</Link>
+      <Link href="/host#games" className="label min-h-12 self-start text-base underline underline-offset-4">← Back to the host page</Link>
       <Title before="" accent={game.name} as="h1" className="text-4xl" />
       <p className="text-lg">
         {SCORING[game.scoringType].summary}

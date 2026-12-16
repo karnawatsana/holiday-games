@@ -75,7 +75,7 @@ export function PlayerSheet({ id, onClose }: { id: string; onClose: () => void }
             );
           })}
         </div>
-        {locked && <p className="mt-2 text-base">Teams are locked. Unlock them on the Overview tab to move people.</p>}
+        {locked && <p className="mt-2 text-base">Teams are locked. Unlock them in Settings on the host page to move people.</p>}
 
         {p.teamId && (
           <div className="mt-5">

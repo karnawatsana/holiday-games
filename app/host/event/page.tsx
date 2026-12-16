@@ -1,11 +1,4 @@
-import { Title } from "@/components/ui/Title";
-import { EventConsole } from "@/components/host/EventConsole";
-
+import { redirect } from "next/navigation";
 export default function Page() {
-  return (
-    <div className="flex flex-col gap-5">
-      <Title before="The" accent="event" as="h1" className="text-4xl" />
-      <EventConsole />
-    </div>
-  );
+  redirect("/host#event");
 }

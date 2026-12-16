@@ -7,11 +7,11 @@
 - [ ] Roster loaded and everyone on one of the three teams (`/host/roster`).
 - [ ] Team names set (yellow, blue and green are fixed).
 - [ ] Game rules and timers read through (`/host/games`).
-- [ ] Full rehearsal done (Event tab: add practice players, run every game, finish on the podium). Then **Wipe rehearsal**.
+- [ ] Full rehearsal done (The event: add practice players, run every game, finish on the podium). Then **Wipe rehearsal**.
 - [ ] Export once as a test. Confirm the downloads open.
 
 ## The night before
-- [ ] Event tab: nothing left over from rehearsal ("No rehearsal data right now").
+- [ ] The event section: nothing left over from rehearsal ("No rehearsal data right now").
 - [ ] Hide teams on or off, as you want it.
 - [ ] Charge the TV laptop, your phone and a power bank. Bring a phone cable and the HDMI lead.
 - [ ] Write the host PIN somewhere safe.
@@ -26,12 +26,12 @@
 
 ## As people arrive
 - [ ] Everyone scans the QR code, types their name and takes a selfie.
-- [ ] Overview, Live view: see who is still missing.
+- [ ] Who is here: see who is still missing.
 - [ ] Place anyone shown as Unassigned (Roster, tap the person, pick a team).
 - [ ] When ready: **Lock teams**, then **Reveal** if teams are hidden.
 
 ## For each game
-- [ ] Overview, Run the game: pick the game, **Start game**.
+- [ ] Run the game: pick the game, **Start game**.
 - [ ] Start the timer if it has one. Pause or add a minute if needed.
 - [ ] Game over: **Finish game**, then enter the results (Games, Enter results). Check the preview.
 - [ ] Send a banner for breaks or lunch.
@@ -43,11 +43,11 @@
 
 ## The finale: Head, Shoulders, Knees and Cups
 - [ ] Cups and a table for each team ready.
-- [ ] Overview, **Start game** on the finale.
+- [ ] Run the game, **Start game** on the finale.
 - [ ] When it ends, **Finish game**, then Games, Enter results, and put the teams in finishing order. It counts double.
 
 ## The ending
-- [ ] Event tab, **Finish the event**. Check the podium on the TV and phones.
+- [ ] The event, **Finish the event**. Check the podium on the TV and phones.
 - [ ] Export the results (CSV and JSON).
 - [ ] Take group photos.
 
